@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kelola Hotel - HomeStay </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Global Styles */
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+  
+  body {
+      font-family: 'Circular', -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif;
+      color: #484848;
+      line-height: 1.5;
+      background-color: #f7f7f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+  }
+  
+  .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+  }
+  
+  /* Header Styles */
+  header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+  }
+  
+  .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+  }
+  
+  .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff5a5f;
+      text-decoration: none;
+  }
+  
+  .logo span {
+      color: #484848;
+  }
+  
+  .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+  }
+  
+  .user-menu {
+      cursor: pointer;
+      font-size: 24px;
+      color: #767676;
+  }
+  
+  .main-nav {
+      margin-top: 10px;
+      border-top: 1px solid #ebebeb;
+      padding-top: 10px;
+  }
+  
+  .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+  }
+  
+  .nav-list a {
+      text-decoration: none;
+      color: #484848;
+      font-weight: 500;
+      padding: 10px 0;
+      transition: color 0.2s;
+  }
+  
+  .nav-list a:hover {
+      color: #ff5a5f;
+  }
+  
+  /* Main Content Styles */
+  main {
+      flex: 1;
+      padding: 30px 0;
+  }
+  
+  .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+  }
+  
+  .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+  }
+  
+  .alert-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+  }
+  
+  .alert-warning {
+      background-color: #fff4e5;
+      color: #8a6d3b;
+      border: 1px solid #ffe0b2;
+  }
+  
+  .card {
+      background-color: white;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+      padding: 20px;
+      margin-bottom: 25px;
+  }
+  
+  .card-header {
+      background-color: white;
+      border-bottom: 1px solid #ebebeb;
+      padding: 15px 20px;
+      border-radius: 12px 12px 0 0 !important;
+  }
+  
+  .table th {
+      border-top: none;
+      font-weight: 600;
+      color: #767676;
+      padding: 15px;
+  }
+  
+  .table td {
+      padding: 15px;
+      vertical-align: middle;
+  }
+  
+  .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: inline-block;
+  }
+  
+  .badge-success {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+  }
+  
+  .badge-danger {
+      background-color: #ffebee;
+      color: #c62828;
+  }
+  
+  .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+  }
+  
+  .btn-primary {
+      background-color: #3a86ff;
+      color: white;
+  }
+  
+  .btn-primary:hover {
+      background-color: #2a75f0;
+  }
+  
+  .btn-secondary {
+      background-color: #eef3ff;
+      color: #0f1c3f;
+  }
+  
+  .btn-secondary:hover {
+      background-color: #e0e8ff;
+  }
+  
+  .btn-success {
+      background-color: #2a9d8f;
+      color: white;
+  }
+  
+  .btn-success:hover {
+      background-color: #21867a;
+  }
+  
+  .btn-danger {
+      background-color: #e63946;
+      color: white;
+  }
+  
+  .btn-danger:hover {
+      background-color: #d32f2f;
+  }
+  
+  .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #dcdde4;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.2s;
+  }
+  
+  .form-control:focus {
+      border-color: #3a86ff;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.1);
+  }
+  
+  .form-label {
+      font-size: 0.9rem;
+      color: #333;
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 500;
+  }
+  
+  .form-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+  }
+  
+  .form-check-input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+  }
+  
+  .grid {
+      display: grid;
+      gap: 20px;
+  }
+  
+  .grid-2 {
+      grid-template-columns: 1fr 1fr;
+  }
+  
+  .flex {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+  }
+  
+  .right {
+      margin-left: auto;
+  }
+  
+  .muted {
+      color: #666;
+      font-size: 0.9rem;
+  }
+  
+  .pagination {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+  }
+  
+  /* Footer Styles */
+  footer {
+      background-color: #f7f7f7;
+      border-top: 1px solid #dddddd;
+      padding: 40px 0 20px;
+      margin-top: auto;
+  }
+  
+  .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+  }
+  
+  .footer-column h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #484848;
+  }
+  
+  .footer-links {
+      list-style: none;
+  }
+  
+  .footer-links li {
+      margin-bottom: 10px;
+  }
+  
+  .footer-links a {
+      color: #767676;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+  }
+  
+  .footer-links a:hover {
+      color: #ff5a5f;
+  }
+  
+  .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+  }
+  
+  .social-links a {
+      color: #767676;
+      font-size: 16px;
+      transition: color 0.2s;
+  }
+  
+  .social-links a:hover {
+      color: #ff5a5f;
+  }
+  
+  .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid #dddddd;
+  }
+  
+  .copyright {
+      color: #767676;
+      font-size: 14px;
+  }
+  
+  .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+  }
+  
+  .footer-bottom-links a {
+      color: #767676;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+  }
+  
+  .footer-bottom-links a:hover {
+      color: #ff5a5f;
+  }
+  
+  /* Responsive Styles */
+  @media (max-width: 768px) {
+      .nav-toggle {
+          display: block;
+      }
+      
+      .main-nav {
+          display: none;
+      }
+      
+      .main-nav.active {
+          display: block;
+      }
+      
+      .nav-list {
+          flex-direction: column;
+          gap: 10px;
+      }
+      
+      .grid-2 {
+          grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+          grid-template-columns: 1fr;
+      }
+      
+      .footer-bottom {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+      }
+      
+      .footer-bottom-links {
+          justify-content: center;
+      }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="header-top">
+      <a href="/src/main/resources/templates/html/home-admin.html" class="logS">Home<span>Stay</span></a>
+  
+      <button class="nav-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+              
+      <div class="user-menu" id="userMenu">
+        <i class="fas fa-user-circle" id="profile-icon"></i>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="/src/main/resources/templates/html/hotel-manage.html" class="active">Kelola Hotel</a></li>
+        <li><a href="/src/main/resources/templates/html/user-manage.html">Kelola User</a></li>
+        <li><a href="/src/main/resources/templates/html/booking-manage.html">Kelola Booking</a></li>
+        <li><a href="/src/main/resources/templates/html/reports.html">Laporan</a></li>
+        <li id="logOutBtn">
+          <a href="#">Log Out</a>
+        </li>      
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div id="alertBox"></div>
+
+    <h2 class="mb-4">Hotel Management</h2>
+
+    <!-- FORM TAMBAH/EDIT HOTEL -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h3 id="formTitle">Tambah Hotel Baru</h3>
+        <span id="editHint" style="display:none; color:#666; font-size:0.9em;">
+          Sedang mengedit hotel ID: <span id="editingId"></span>
+          <button id="cancelEditBtn" class="btn btn-sm btn-secondary" style="margin-left:10px;">
+            Batalkan Edit
+          </button>
+        </span>
+      </div>
+      <div class="card-body">
+        <form id="hotelForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="namaHotel">Nama Hotel *</label>
+                <input type="text" id="namaHotel" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="hargaPerMalam">Harga per Malam *</label>
+                <input type="number" id="hargaPerMalam" class="form-control" min="0" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="kapasitas">Kapasitas (orang) *</label>
+                <input type="number" id="kapasitas" class="form-control" min="1" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="rating">Rating (0-5)</label>
+                <input type="number" id="rating" class="form-control" min="0" max="5" step="0.1">
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="gambarUrl">URL Gambar</label>
+                <input type="url" id="gambarUrl" class="form-control" placeholder="https://example.com/image.jpg">
+              </div>
+              
+              <div class="form-group">
+                <label for="deskripsi">Deskripsi</label>
+                <textarea id="deskripsi" class="form-control" rows="4"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <div class="form-check">
+                  <input type="checkbox" id="tersedia" class="form-check-input" checked>
+                  <label for="tersedia" class="form-check-label">Tersedia untuk Booking</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <button type="button" id="submitBtn" class="btn btn-primary">
+            <i class="fas fa-save"></i> Simpan Hotel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="search-container">
+      <h4>Cari Hotel by ID</h4>
+      <div class="row">
+          <div class="col-md-8">
+              <div class="input-group">
+                  <input type="number" id="searchId" class="form-control" placeholder="Masukkan ID Hotel">
+                  <button class="btn btn-primary" onclick="searchHotel()">
+                      <i class="fas fa-search"></i> Cari
+                  </button>
+              </div>
+          </div>
+        </div>
+        <div id="searchResult" class="mt-3"></div>
+    </div>    
+
+    <div class="card">
+      <div class="flex">
+        <h3 style="margin:0;">Daftar Hotel</h3>
+        <div class="right pagination">
+          <button id="prevBtn" class="btn btn-secondary">Prev</button>
+          <span id="pageInfo" class="muted">page 1</span>
+          <button id="nextBtn" class="btn btn-secondary">Next</button>
+        </div>
+      </div>
+      <div style="overflow:auto;">
+        <table class="table" id="hotelTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>Harga</th>
+              <th>Kapasitas</th>
+              <th>Tersedia</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Tentang Kami</h3>
+        <ul class="footer-links">
+          <li><a href="/about">Cara Kerja</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/careers">Karir</a></li>
+          <li><a href="/media">Pusat Media</a></li>
+          <li><a href="/investors">Investor</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Komunitas</h3>
+        <ul class="footer-links">
+          <li><a href="/diversity">Keberagaman & Kepemilikan</a></li>
+          <li><a href="/accessibility">Aksesibilitas</a></li>
+          <li><a href="/referrals">Referensi</a></li>
+          <li><a href="/affiliate">Program Afiliasi</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Jadi Host</h3>
+        <ul class="footer-links">
+          <li><a href="/hosting">Host Homestay</a></li>
+          <li><a href="/experience-hosting">Host Pengalaman</a></li>
+          <li><a href="/online-hosting">Host Online</a></li>
+          <li><a href="/host-resources">Sumber Daya Host</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Dukungan</h3>
+        <ul class="footer-links">
+          <li><a href="/help-center">Pusat Bantuan</a></li>
+          <li><a href="/covid-info">Informasi COVID-19</a></li>
+          <li><a href="/cancellation-options">Opsi Pembatalan</a></li>
+          <li><a href="/neighbor-support">Dukungan Keluarga</a></li>
+        </ul>
+        
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="copyright">
+        <p>&copy; 2025 HomeStay. All rights reserved.</p>
+      </div>
+      
+      <div class="footer-bottom-links">
+        <a href="/privacy">Privasi</a>
+        <a href="/terms">Syarat & Ketentuan</a>
+        <a href="/sitemap">Peta Situs</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  document.getElementById("logOutBtn").addEventListener("click", function(e) {
+      e.preventDefault(); 
+      
+      // Hapus token
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+      localStorage.removeItem("userId");
+
+      // Arahkan manual ke regis.html
+      window.location.href = "/src/main/resources/templates/html/regis.html";
+  });
+
+
+  const API_BASE = 'http://localhost:8080/api';
+  const API_hotel = `${API_BASE}/hotel`;
+  const token = localStorage.getItem('token');
+  const role = localStorage.getItem('role');
+  
+  const alertBox = document.getElementById('alertBox');
+  
+  function toast(msg, type='ok'){
+    const div = document.createElement('div');
+    div.className = `alert ${type==='ok'?'alert-success':type==='err'?'alert-error':'alert-warning'}`;
+    div.textContent = msg;
+    alertBox.innerHTML = '';
+    alertBox.appendChild(div);
+    setTimeout(()=>{ if(alertBox.contains(div)) alertBox.removeChild(div); }, 4000);
+  }
+  
+  function authHeader(){
+    if(!token){
+      alert("Harus login sebagai admin!");
+      window.location.href = '/src/main/resources/templates/html/regis.html';
+      return;
+    }
+    return { 
+      'Authorization': 'Bearer ' + token,
+      'Content-Type': 'application/json'
+    };
+  }
+
+  
+  // State
+  let page = 0, size = 10, totalPages = 1;
+  let editingId = null;
+  
+  const namaHotelEl = document.getElementById('namaHotel');
+const hargaEl = document.getElementById('hargaPerMalam');
+const kapasitasEl = document.getElementById('kapasitas');
+const ratingEl = document.getElementById('rating');
+const gambarUrlEl = document.getElementById('gambarUrl');
+const deskripsiEl = document.getElementById('deskripsi');
+const tersediaEl = document.getElementById('tersedia');
+const submitBtn = document.getElementById('submitBtn');
+const formTitle = document.getElementById('formTitle');
+const editHint = document.getElementById('editHint');
+const cancelEditBtn = document.getElementById('cancelEditBtn');
+
+function resetForm(){
+    editingId = null;
+    if (formTitle) formTitle.textContent = 'Tambah Hotel';
+    if (editHint) editHint.style.display = 'none';
+    if (cancelEditBtn) cancelEditBtn.style.display = 'none';
+    if (namaHotelEl) namaHotelEl.value = '';
+    if (hargaEl) hargaEl.value = '';
+    if (kapasitasEl) kapasitasEl.value = '';
+    if (ratingEl) ratingEl.value = '';
+    if (gambarUrlEl) gambarUrlEl.value = '';
+    if (deskripsiEl) deskripsiEl.value = '';
+    if (tersediaEl) tersediaEl.checked = true;
+}
+  
+  if (cancelEditBtn) {
+    cancelEditBtn.addEventListener('click', resetForm);
+  }
+  
+  async function loadList(){
+    try{
+
+      const headers = authHeader();
+        if (Object.keys(headers).length === 0) return; 
+        
+      const res = await fetch(`${API_hotel}/findAll?page=${page}&size=${size}`, { 
+        headers: authHeader() 
+      });
+      
+      if(res.status === 401){ 
+            toast('Sesi telah berakhir. Silakan login ulang.','err');
+            localStorage.clear();
+            setTimeout(() => {
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+            }, 2000);
+            return; 
+        }
+        if(res.status === 403){ 
+            let errorMsg = 'Akses ditolak: Anda tidak memiliki izin untuk mengakses data ini.';
+            try {
+                const errorData = await res.json();
+                errorMsg = errorData.message || errorMsg;
+            } catch (e) {
+                console.error('Tidak bisa parsing error response:', e);
+            }
+            
+            toast(errorMsg, 'err');
+            
+            if (role !== 'ADMIN') {
+                setTimeout(() => {
+                    window.location.href = '/src/main/resources/templates/html/regis.html';
+                }, 3000);
+            }
+            return; 
+        }
+      if(!res.ok){ 
+        throw new Error(`Gagal mengambil data: ${res.status} ${res.statusText}`); 
+      }
+      
+      const data = await res.json();
+      console.log("Data received:", data); 
+      
+      let content = [];
+      if (Array.isArray(data)) {
+        content = data;
+      } else if (data.content && Array.isArray(data.content)) {
+        content = data.content;
+        totalPages = data.totalPages || 1;
+      } else if (data.data && Array.isArray(data.data)) {
+        content = data.data;
+        totalPages = data.totalPages || 1;
+      } else {
+        console.error("Format response tidak dikenali:", data);
+        toast('Format data tidak valid', 'err');
+        return;
+      }
+  
+      renderTable(content);
+      const pageInfoEl = document.getElementById('pageInfo');
+      if (pageInfoEl) pageInfoEl.textContent = `page ${page+1} / ${totalPages}`;
+    }catch(e){
+      console.error(e);
+      toast('Error memuat daftar hotel: ' + e.message, 'err');
+    }
+  }
+  
+  function rupiah(v){
+    if(v==null) return '-';
+    try{ return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(v); }
+    catch{ return v; }
+  }
+  
+  function renderTable(rows){
+    const tbody = document.querySelector('#hotelTable tbody');
+    if (!tbody) {
+      console.error('Tbody tidak ditemukan');
+      return;
+    }
+    
+    tbody.innerHTML = '';
+    if(!rows || rows.length===0){
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6; 
+      td.textContent = 'Belum ada data';
+      td.style.textAlign = 'center'; 
+      td.style.padding = '20px';
+      tr.appendChild(td); 
+      tbody.appendChild(tr);
+      return;
+    }
+    
+    rows.forEach(item=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.id ?? '-'}</td>
+        <td>${item.namaHotel ?? item.nama ?? '-'}</td>
+        <td>${rupiah(item.hargaPerMalam ?? item.harga)}</td>
+        <td>${item.kapasitas ?? '-'}</td>
+        <td>${(item.tersedia !== false ? '<span class="badge badge-success">Ya</span>' : '<span class="badge badge-danger">Tidak</span>')}</td>
+        <td>
+          <div class="flex">
+            <button class="btn btn-success" data-edit="${item.id}">Edit</button>
+            <button class="btn btn-danger" data-del="${item.id}">Hapus</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  
+    tbody.querySelectorAll('[data-edit]').forEach(btn=>{
+      btn.addEventListener('click', ()=> startEdit(btn.getAttribute('data-edit')));
+    });
+    tbody.querySelectorAll('[data-del]').forEach(btn=>{
+      btn.addEventListener('click', ()=> deleteById(btn.getAttribute('data-del')));
+    });
+  }
+  
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  
+  if (prevBtn) {
+    prevBtn.addEventListener('click', ()=>{
+      if(page>0){ page--; loadList(); }
+    });
+  }
+  
+  if (nextBtn) {
+    nextBtn.addEventListener('click', ()=>{
+      if(page+1<totalPages){ page++; loadList(); }
+    });
+  }
+  
+  if (submitBtn) {
+  submitBtn.addEventListener('click', async () => {
+    if (!namaHotelEl || !hargaEl || !kapasitasEl || !ratingEl || !deskripsiEl || !tersediaEl) {
+      toast('Form tidak lengkap', 'err');
+      return;
+    }
+
+    const url = editingId ? `${API_hotel}/update/${editingId}` : `${API_hotel}/create`;
+    const method = editingId ? 'PUT' : 'POST';
+
+    const formData = new FormData();
+    formData.append("namaHotel", namaHotelEl.value.trim());
+    formData.append("deskripsi", deskripsiEl.value.trim());
+    formData.append("hargaPerMalam", hargaEl.value || 0);
+    formData.append("kapasitas", kapasitasEl.value || 0);
+    formData.append("rating", ratingEl.value || 0);
+    formData.append("tersedia", tersediaEl.checked);
+
+    if (gambarUrlEl.files[0]) {
+      formData.append("file", gambarUrlEl.files[0]);
+    }
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { 'Authorization': 'Bearer ' + token }, // JANGAN tambahkan Content-Type
+        body: formData
+      });
+
+      console.log("Response status:", res.status);
+
+      if (res.status === 401) { 
+        toast('Unauthorized. Silakan login ulang.','err'); 
+        return; 
+      }
+      if (res.status === 403) { 
+        const errorData = await res.json().catch(() => ({}));
+        const errorMsg = errorData.message || 'Forbidden: butuh role ADMIN untuk menyimpan data.';
+        toast(errorMsg, 'err'); 
+        return; 
+      }
+
+      if (!res.ok) {
+        const errorText = await res.text();
+        throw new Error(`Gagal simpan (${res.status}): ${errorText}`);
+      }
+
+      toast(editingId ? 'Berhasil memperbarui hotel' : 'Berhasil menambahkan hotel','ok');
+      resetForm();
+      loadList();
+
+    } catch (e) {
+      console.error('Error details:', e);
+      toast('Gagal menyimpan: ' + e.message,'err');
+    }
+  });
+}
+
+
+async function startEdit(id){
+    try{
+      const res = await fetch(`${API_hotel}/findById/${id}`, { 
+        headers: authHeader() 
+      });
+      
+      if(!res.ok) {
+        const errorText = await res.text();
+        throw new Error(`Gagal mengambil detail: ${res.status} ${errorText}`);
+      }
+      
+      const body = await res.json();
+      const item = body?.data ?? body;
+  
+      editingId = id;
+      
+      if (formTitle) formTitle.textContent = 'Edit hotel';
+      if (editHint) editHint.style.display = 'inline';
+      if (cancelEditBtn) cancelEditBtn.style.display = 'inline-block';
+  
+      if (namaHotelEl) namaHotelEl.value = item.namaHotel ?? item.nama ?? '';
+      if (deskripsiEl) deskripsiEl.value = item.deskripsi ?? '';
+      if (hargaEl) hargaEl.value = item.hargaPerMalam ?? item.harga ?? '';
+      if (kapasitasEl) kapasitasEl.value = item.kapasitas ?? '';
+      if (ratingEl) ratingEl.value = item.rating ?? '';
+      if (gambarUrlEl) gambarUrlEl.value = item.gambarUrl ?? '';
+      if (tersediaEl) tersediaEl.checked = item.tersedia !== false;
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }catch(e){
+      toast('Tidak bisa masuk mode edit: ' + e.message,'err');
+    }
+  }
+  
+  async function deleteById(id){
+    if(!confirm('Yakin hapus hotel ini?')) return;
+    try{
+      const res = await fetch(`${API_hotel}/delete/${id}`, {
+        method:'DELETE',
+        headers: authHeader()
+      });
+      
+      if(res.status === 401){ 
+        toast('Unauthorized. Silakan login ulang.','err'); 
+        return; 
+      }
+      if(res.status === 403){ 
+        toast('Forbidden: butuh role ADMIN untuk menghapus.','err'); 
+        return; 
+      }
+  
+      if(!res.ok) {
+        const errorText = await res.text();
+        throw new Error(`Gagal menghapus: ${res.status} ${errorText}`);
+      }
+      
+      toast('Berhasil menghapus hotel','ok');
+      loadList();
+    }catch(e){
+      toast('Gagal menghapus: ' + e.message,'err');
+    }
+  }
+  
+  
+  document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+  
+  document.getElementById('profile-icon').addEventListener('click', function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = '/src/main/resources/templates/html/profile.html';
+            } else {
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+            }
+        });
+  
+  if(!token){
+    alert("Harus login sebagai admin!");
+    window.location.href = '/src/main/resources/templates/html/regis.html';
+  } else {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadList);
+    } else {
+      loadList();
+    }
+  }
+</script>
+
+</body>
+</html>

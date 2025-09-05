@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin User Management - HomeStay </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/src/main/resources/templates/css/user-manage.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="/src/main/resources/templates/html/home-admin.html" class="logo">Home<span>Stay</span></a>
+            
+                <button class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                        
+                <div class="user-menu" id="userMenu">
+                    <i class="fas fa-user-circle" id="profile-icon"></i>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/src/main/resources/templates/html/hotel-manage.html">Kelola Hotel</a></li>
+                    <li><a href="/src/main/resources/templates/html/user-manage.html" class="active">Kelola User</a></li>
+                    <li><a href="/src/main/resources/templates/html/booking-manage.html">Kelola Booking</a></li>
+                    <li><a href="/src/main/resources/templates/html/reports.html">Laporan</a></li>
+                    <li id="logOutBtn">
+                        <a href="#">Log Out</a>
+                    </li>                
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div id="alert-box"></div>
+            
+            <h2 class="mb-4">User Management</h2>
+            
+            <!-- Search Section -->
+            <div class="search-container">
+                <h4>Cari User by ID</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="number" id="searchId" class="form-control" placeholder="Masukkan ID User">
+                            <button class="btn btn-primary" onclick="searchUser()">
+                                <i class="fas fa-search"></i> Cari
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="searchResult" class="mt-3"></div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Daftar Semua User</h5>
+                    <div>
+                        <span class="badge bg-primary" id="totalUsers">0 users</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Tanggal Dibuat</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center" id="pagination">
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about">Cara Kerja</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/careers">Karir</a></li>
+                        <li><a href="/media">Pusat Media</a></li>
+                        <li><a href="/investors">Investor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Komunitas</h3>
+                    <ul class="footer-links">
+                        <li><a href="/diversity">Keberagaman & Kepemilikan</a></li>
+                        <li><a href="/accessibility">Aksesibilitas</a></li>
+                        <li><a href="/referrals">Referensi</a></li>
+                        <li><a href="/affiliate">Program Afiliasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jadi Host</h3>
+                    <ul class="footer-links">
+                        <li><a href="/hosting">Host Homestay</a></li>
+                        <li><a href="/experience-hosting">Host Pengalaman</a></li>
+                        <li><a href="/online-hosting">Host Online</a></li>
+                        <li><a href="/host-resources">Sumber Daya Host</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dukungan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Informasi demo</a></li>
+                        <li><a href="#">Opsi Pembatalan</a></li>
+                        <li><a href="#">Dukungan Keluarga</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 Homestay. All rights reserved.</p>
+                </div>
+                
+                <div class="footer-bottom-links">
+                    <a href="/privacy">Privasi</a>
+                    <a href="/terms">Syarat & Ketentuan</a>
+                    <a href="/sitemap">Peta Situs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Konfirmasi Hapus User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Apakah Anda yakin ingin menghapus user ini?</p>
+                    <p><strong>ID: </strong><span id="deleteUserId"></span></p>
+                    <p><strong>Nama: </strong><span id="deleteUserName"></span></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button class="btn btn-danger" onclick="confirmDelete()">
+                        Hapus
+                    </button>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        document.getElementById("logOutBtn").addEventListener("click", function(e) {
+            e.preventDefault(); // cegah langsung redirect
+            
+            // Hapus token
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            localStorage.removeItem("userId");
+
+            // Arahkan manual ke regis.html
+            window.location.href = "/src/main/resources/templates/html/regis.html";
+        });
+
+
+        // Variabel global
+        let currentPage = 0;
+        const pageSize = 10;
+        let currentDeleteId = null;
+
+        function loadUsers(page = 0) {
+            currentPage = page;
+            
+            // Cek token
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert("Harus login sebagai admin!");
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+                return;
+            }
+
+            const baseURL = 'http://localhost:8080';
+            
+            fetch(`${baseURL}/api/admin/users/findAll?page=${page}&size=${pageSize}`, {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => {
+                console.log('Status:', response.status);
+                console.log('Headers:', Object.fromEntries([...response.headers]));
+                
+                const contentType = response.headers.get('content-type');
+                
+                // Periksa jika response adalah HTML (error 404, etc)
+                if (contentType && contentType.includes('text/html')) {
+                    throw new Error('Endpoint tidak ditemukan (404). Periksa URL API.');
+                }
+                
+                // PERBAIKAN: Hanya return response.json() sekali saja
+                if (!response.ok) {
+                    if (response.status === 403) {
+                        throw new Error('Akses ditolak. Hanya admin yang dapat mengakses halaman ini.');
+                    }
+                    if (response.status === 401) {
+                        throw new Error('Token tidak valid. Silakan login kembali.');
+                    }
+                    throw new Error(`Gagal memuat data user: ${response.status} ${response.statusText}`);
+                }
+                
+                return response.json();
+            })
+            .then(data => {
+                console.log('Full response:', data);
+                
+                if (data.content) {
+                    displayUsers(data.content);
+                    setupPagination(data);
+                } else if (Array.isArray(data)) {
+                    displayUsers(data);
+                    setupPagination({
+                        page: 0,
+                        totalPages: 1,
+                        totalElements: data.length
+                    });
+                } else if (data.data && Array.isArray(data.data)) {
+                    displayUsers(data.data);
+                    setupPagination({
+                        page: 0,
+                        totalPages: 1,
+                        totalElements: data.data.length
+                    });
+                } else {
+                    throw new Error('Format response tidak dikenali');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert(error.message, 'error');
+                
+                displayUsers([]);
+            });
+        }
+        
+        function displayUsers(users) {
+            const tableBody = document.getElementById('usersTableBody');
+            tableBody.innerHTML = '';
+            
+            document.getElementById('totalUsers').textContent = `${users.length} users`;
+
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.setAttribute('data-user-id', user.id);
+                
+                const safeUserName = (user.name || user.email || '-')
+                    .replace(/'/g, "\\'")
+                    .replace(/"/g, '&quot;');
+                
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name || '-'}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="badge ${user.role === 'ADMIN' ? 'admin-badge' : 'user-badge'}">
+                            ${user.role}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${user.verified ? 'bg-success' : 'bg-warning'}">
+                            ${user.verified ? 'Terverifikasi' : 'Belum Verifikasi'}
+                        </span>
+                    </td>
+                    <td>${new Date(user.createdAt).toLocaleDateString('id-ID')}</td>
+                    <td class="action-buttons">
+                        <button class="btn btn-sm btn-danger" onclick="showDeleteModal(${user.id}, '${safeUserName}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }        
+        
+        function setupPagination(data) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            // Previous button
+            const prevLi = document.createElement('li');
+            prevLi.className = `page-item ${data.page === 0 ? 'disabled' : ''}`;
+            prevLi.innerHTML = `<a class="page-link" href="#" onclick="loadUsers(${data.page - 1})">Previous</a>`;
+            pagination.appendChild(prevLi);
+            
+            // Page numbers
+            const startPage = Math.max(0, data.page - 2);
+            const endPage = Math.min(data.totalPages - 1, data.page + 2);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const li = document.createElement('li');
+                li.className = `page-item ${i === data.page ? 'active' : ''}`;
+                li.innerHTML = `<a class="page-link" href="#" onclick="loadUsers(${i})">${i + 1}</a>`;
+                pagination.appendChild(li);
+            }
+            
+            // Next button
+            const nextLi = document.createElement('li');
+            nextLi.className = `page-item ${data.page === data.totalPages - 1 ? 'disabled' : ''}`;
+            nextLi.innerHTML = `<a class="page-link" href="#" onclick="loadUsers(${data.page + 1})">Next</a>`;
+            pagination.appendChild(nextLi);
+        }
+
+        // Search user by ID
+        function searchUser() {
+            const userId = document.getElementById('searchId').value;
+            if (!userId) {
+                showAlert('Masukkan ID user terlebih dahulu', 'error');
+                return;
+            }
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert("Harus login sebagai admin!");
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+                return;
+            }
+
+            const baseURL = 'http://localhost:8080';
+
+            fetch(`${baseURL}/api/admin/users/findBy/${userId}`, {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        throw new Error('User tidak ditemukan');
+                    }
+                    throw new Error('Gagal mencari user');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const resultDiv = document.getElementById('searchResult');
+                if (data.success) {
+                    const user = data.data;
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <h5>User Ditemukan</h5>
+                            <p><strong>ID:</strong> ${user.id}</p>
+                            <p><strong>Nama:</strong> ${user.name || '-'}</p>
+                            <p><strong>Email:</strong> ${user.email}</p>
+                            <p><strong>Role:</strong> ${user.role}</p>
+                            <p><strong>Status:</strong> ${user.verified ? 'Terverifikasi' : 'Belum Verifikasi'}</p>
+                            <button class="btn btn-sm btn-primary" onclick="scrollToUser(${user.id})">
+                                Lihat di Tabel
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-error">
+                            User dengan ID ${userId} tidak ditemukan
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert(error.message, 'error');
+            });
+        }
+
+        function scrollToUser(userId) {
+            const element = document.querySelector(`tr[data-user-id="${userId}"]`);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                element.classList.add('highlight');
+                setTimeout(() => element.classList.remove('highlight'), 2000);
+            }
+        }
+
+        function showDeleteModal(userId, userName) {
+            currentDeleteId = userId; // Simpan ID yang akan dihapus
+            document.getElementById('deleteUserId').textContent = userId;
+            document.getElementById('deleteUserName').textContent = userName;
+            
+            // Inisialisasi modal Bootstrap
+            const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            deleteModal.show();
+        }
+
+        function confirmDelete() {
+            const baseURL = 'http://localhost:8080';
+            if (!currentDeleteId) {
+                showAlert('ID user tidak valid', 'error');
+                return;
+            }
+            
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert("Harus login sebagai admin!");
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+                return;
+            }
+
+            fetch(`${baseURL}/api/admin/users/deleteBy/${currentDeleteId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(async response => {
+                if (!response.ok) {
+                    const text = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${text}`);
+                }
+
+                try {
+                    return await response.json();
+                } catch (e) {
+                    return { success: true, message: "User berhasil dihapus" };
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    showAlert(data.message || 'User berhasil dihapus', 'success');
+                    loadUsers(currentPage);
+
+                    const deleteModal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+                    if (deleteModal) deleteModal.hide();
+                } else {
+                    showAlert('Gagal menghapus user: ' + (data.message || 'unknown error'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert('Terjadi kesalahan saat menghapus user: ' + error.message, 'error');
+            });
+        }
+        
+        function showAlert(msg, type = 'success') {
+            const box = document.getElementById('alert-box');
+            box.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+            setTimeout(() => box.innerHTML = '', 5000);
+        }
+
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+
+        // Profile icon click handler
+        document.getElementById('profile-icon').addEventListener('click', function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = '/src/main/resources/templates/html/profile.html';
+            } else {
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+            }
+        });
+
+        // Load page on DOM ready
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUsers();
+        });
+    </script>
+</body>
+</html>

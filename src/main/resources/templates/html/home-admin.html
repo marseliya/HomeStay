@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/main/resources/templates/css/style.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">Home<span>Stay</span></a>
+            
+                <button class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                        
+                <!-- Tombol User Menu -->
+                <div class="user-menu" id="userMenu">
+                    <i class="fas fa-user-circle" id="profile"></i>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/src/main/resources/templates/html/hotel-manage.html">Kelola Hotel</a></li>
+                    <li><a href="/src/main/resources/templates/html/user-manage.html">Kelola User</a></li>
+                    <li><a href="/src/main/resources/templates/html/booking-manage.html">Kelola Booking</a></li>
+                    <li><a href="/src/main/resources/templates/html/reports.html">Laporan</a></li>
+                    <li id="logOutBtn">
+                        <a href="#">Log Out</a>
+                    </li>                
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard Section -->
+    <section class="admin-dashboard">
+        <div class="container">
+            <h2>Admin Dashboard</h2>
+            <div class="admin-cards">
+                <a href="/src/main/resources/templates/html/hotel-manage.html" class="admin-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>Kelola Hotel</h3>
+                    <p>Kelola daftar hotel dan fasilitas</p>
+                </a>
+                
+                <a href="/src/main/resources/templates/html/user-manage.html" class="admin-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Kelola User</h3>
+                    <p>Manage user accounts dan permissions</p>
+                </a>
+                
+                <a href="/src/main/resources/templates/html/booking-manage.html" class="admin-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Kelola Booking</h3>
+                    <p>Lihat dan manage booking requests</p>
+                </a>
+                
+                <a href="/src/main/resources/templates/html/reports.html" class="admin-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Laporan</h3>
+                    <p>View reports dan analytics performance</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer th:fragment="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about">Cara Kerja</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/careers">Karir</a></li>
+                        <li><a href="/media">Pusat Media</a></li>
+                        <li><a href="/investors">Investor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Komunitas</h3>
+                    <ul class="footer-links">
+                        <li><a href="/diversity">Keberagaman & Kepemilikan</a></li>
+                        <li><a href="/accessibility">Aksesibilitas</a></li>
+                        <li><a href="/referrals">Referensi</a></li>
+                        <li><a href="/affiliate">Program Afiliasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jadi Host</h3>
+                    <ul class="footer-links">
+                        <li><a href="/hosting">Host Homestay</a></li>
+                        <li><a href="/experience-hosting">Host Pengalaman</a></li>
+                        <li><a href="/online-hosting">Host Online</a></li>
+                        <li><a href="/host-resources">Sumber Daya Host</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dukungan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Informasi demo</a></li>
+                        <li><a href="#">Opsi Pembatalan</a></li>
+                        <li><a href="#">Dukungan Keluarga</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 HomeStay. All rights reserved.</p>
+                </div>
+                
+                <div class="footer-bottom-links">
+                    <a href="/privacy">Privasi</a>
+                    <a href="/terms">Syarat & Ketentuan</a>
+                    <a href="/sitemap">Peta Situs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("logOutBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            
+            // Hapus token
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            localStorage.removeItem("userId");
+
+            // Arahkan manual ke regis.html
+            window.location.href = "/src/main/resources/templates/html/regis.html";
+        });
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+    
+        const profile = document.getElementById('profile');
+        const token = localStorage.getItem('token');
+    
+        profile.addEventListener('click', function() {
+            if(token) {
+                window.location.href = 'profile.html';
+            } else {
+                window.location.href = 'regis.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Kelola Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Circular', -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif;
+            color: #484848;
+            line-height: 1.5;
+            background-color: #f7f7f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px; /* Lebarkan container */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff5a5f;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #484848;
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .user-menu {
+            cursor: pointer;
+            font-size: 24px;
+            color: #767676;
+        }
+        
+        .main-nav {
+            margin-top: 10px;
+            border-top: 1px solid #ebebeb;
+            padding-top: 10px;
+        }
+        
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .nav-list a {
+            text-decoration: none;
+            color: #484848;
+            font-weight: 500;
+            padding: 10px 0;
+            transition: color 0.2s;
+        }
+        
+        .nav-list a:hover {
+            color: #ff5a5f;
+        }
+        
+        /* Main Content Styles */
+        main {
+            flex: 1;
+            padding: 30px 0;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .search-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+            margin-bottom: 25px;
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #ebebeb;
+            padding: 15px 20px;
+            border-radius: 12px 12px 0 0 !important;
+        }
+        
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .booking-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid #ff5a5f;
+        }
+        
+        .booking-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .booking-id {
+            font-weight: bold;
+            color: #ff5a5f;
+            font-size: 16px;
+        }
+        
+        .booking-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-aktif {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-selesai {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .status-dibatalkan {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .booking-details {
+            flex: 1;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #767676;
+            min-width: 100px;
+        }
+        
+        .detail-value {
+            flex: 1;
+            text-align: right;
+            color: #484848;
+        }
+        
+        .booking-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 13px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #f7f7f7;
+            border-top: 1px solid #dddddd;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #484848;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #767676;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: #ff5a5f;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            color: #767676;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+        
+        .social-links a:hover {
+            color: #ff5a5f;
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #dddddd;
+        }
+        
+        .copyright {
+            color: #767676;
+            font-size: 14px;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: #767676;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: #ff5a5f;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .main-nav.active {
+                display: block;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .footer-bottom-links {
+                justify-content: center;
+            }
+            
+            .booking-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .detail-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="/src/main/resources/templates/html/home-admin.html" class="logo">Home<span>Stay</span></a>
+            
+                <button class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                        
+                <div class="user-menu" id="userMenu">
+                    <i class="fas fa-user-circle" id="profile-icon"></i>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/src/main/resources/templates/html/hotel-manage.html">Kelola Hotel</a></li>
+                    <li><a href="/src/main/resources/templates/html/user-manage.html">Kelola User</a></li>
+                    <li><a href="/src/main/resources/templates/html/booking-manage.html" class="active">Kelola Booking</a></li>
+                    <li><a href="/src/main/resources/templates/html/reports.html">Laporan</a></li>
+                    <li id="logOutBtn">
+                        <a href="#">Log Out</a>
+                    </li>                
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="alert-box"></div>
+            
+            <h2 class="mb-4">Booking Management</h2>
+            
+            <div class="search-container">
+                <h4>Cari Booking by ID</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="number" id="searchBookingId" class="form-control" placeholder="Masukkan ID Booking">
+                            <button class="btn btn-primary" onclick="searchBooking()">
+                                <i class="fas fa-search"></i> Cari
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="searchBookingResult" class="mt-3"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Daftar Semua Booking</h5>
+                    <div>
+                        <span class="badge bg-primary" id="totalBookings">0 bookings</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="bookings-list" class="booking-grid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about">Cara Kerja</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/careers">Karir</a></li>
+                        <li><a href="/media">Pusat Media</a></li>
+                        <li><a href="/investors">Investor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Komunitas</h3>
+                    <ul class="footer-links">
+                        <li><a href="/diversity">Keberagaman & Kepemilikan</a></li>
+                        <li><a href="/accessibility">Aksesibilitas</a></li>
+                        <li><a href="/referrals">Referensi</a></li>
+                        <li><a href="/affiliate">Program Afiliasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jadi Host</h3>
+                    <ul class="footer-links">
+                        <li><a href="/hosting">Host Homestay</a></li>
+                        <li><a href="/experience-hosting">Host Pengalaman</a></li>
+                        <li><a href="/online-hosting">Host Online</a></li>
+                        <li><a href="/host-resources">Sumber Daya Host</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dukungan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Informasi demo</a></li>
+                        <li><a href="#">Opsi Pembatalan</a></li>
+                        <li><a href="#">Dukungan Keluarga</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 HomeStay. All rights reserved.</p>
+                </div>
+                
+                <div class="footer-bottom-links">
+                    <a href="/privacy">Privasi</a>
+                    <a href="/terms">Syarat & Ketentuan</a>
+                    <a href="/sitemap">Peta Situs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Variabel global
+        let currentDeleteId = null;
+
+        document.getElementById("logOutBtn").addEventListener("click", function(e) {
+        e.preventDefault(); 
+        
+        // Hapus token
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("userId");
+
+        // Arahkan manual ke regis.html
+        window.location.href = "/src/main/resources/templates/html/regis.html";
+    });
+
+
+        async function loadBookings() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert("Harus login sebagai admin!");
+                    window.location.href = '/src/main/resources/templates/html/regis.html';
+                    return;
+                }
+
+                const res = await fetch('http://localhost:8080/api/pemesanan/admin/findAll', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                
+                if (!res.ok) throw new Error('Gagal ambil booking');
+                const resp = await res.json();
+                if (!resp.success) throw new Error(resp.message || 'Error booking');
+
+                console.log('FULL API RESPONSE:', resp);
+                console.log('Data structure:', resp.data);
+
+                const bookings = resp.data;
+                const list = document.getElementById('bookings-list');
+                list.innerHTML = '';
+                
+                document.getElementById('totalBookings').textContent = `${bookings.length} bookings`;
+
+                // Jika tidak ada data
+                if (bookings.length === 0) {
+                    list.innerHTML = `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Tidak ada data booking
+                        </div>
+                    `;
+                    return;
+                }
+
+                bookings.forEach(b => {
+                console.log('INDIVIDUAL BOOKING DATA:', b);
+                
+                const userId = b.user?.id || 'Tidak tersedia';
+                const userEmail = b.user?.email || 'Tidak tersedia';
+                const hotelId = b.hotel?.id || 'Tidak tersedia';
+                const hotelName = b.hotel?.namaHotel || 'Nama hotel tidak tersedia';
+                const totalHarga = b.totalHarga ? `Rp ${b.totalHarga.toLocaleString('id-ID')}` : 'Tidak tersedia';
+                const jumlahDibayar = b.jumlahDibayar ? `Rp ${b.jumlahDibayar.toLocaleString('id-ID')}` : 'Tidak tersedia';
+                const sisaBayar = b.sisaBayar !== undefined ? `Rp ${b.sisaBayar.toLocaleString('id-ID')}` : 'Tidak tersedia';
+                
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'booking-card';
+                bookingCard.innerHTML = `
+                    <div class="booking-header">
+                        <div class="booking-id">#${b.id}</div>
+                        <span class="booking-status status-${(b.status || '').toLowerCase()}">${b.status}</span>
+                    </div>
+                    
+                    <div class="booking-details">
+                        <div class="detail-row">
+                            <span class="detail-label">User ID:</span>
+                            <span class="detail-value">${userId}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value">${userEmail}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Hotel ID:</span>
+                            <span class="detail-value">${hotelId}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Nama Hotel:</span>
+                            <span class="detail-value">${hotelName}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Periode:</span>
+                            <span class="detail-value">${b.tanggalMulai} s/d ${b.tanggalSelesai}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Total Harga:</span>
+                            <span class="detail-value">${totalHarga}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Jumlah Dibayar:</span>
+                            <span class="detail-value">${jumlahDibayar}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Sisa Bayar:</span>
+                            <span class="detail-value">${sisaBayar}</span>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(bookingCard);
+            });
+
+            } catch (e) {
+                console.error('Error details:', e);
+                showAlert('Error load bookings: ' + e.message, 'error');
+            }
+        }
+
+        // Panggil fungsi loadBookings saat halaman siap
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, calling loadBookings...');
+            loadBookings();
+        });
+
+        // Juga panggil saat halaman fully loaded (fallback)
+        window.addEventListener('load', function() {
+            console.log('Window fully loaded');
+        });
+        
+        function showAlert(msg, type = 'success') {
+            const box = document.getElementById('alert-box');
+            if (!box) {
+                console.error('Alert box element not found');
+                return;
+            }
+            
+            box.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show">
+                    ${msg}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                box.innerHTML = '';
+            }, 5000);
+        }
+
+        // Navigation toggle
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+
+        // Profile icon click handler
+        document.getElementById('profile-icon').addEventListener('click', function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = '/src/main/resources/templates/html/profile.html';
+            } else {
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+            }
+        });
+
+        // Search booking by ID
+        function searchBooking() {
+            const bookingId = document.getElementById('searchBookingId').value;
+            if (!bookingId) {
+                showAlert('Masukkan ID booking terlebih dahulu', 'error');
+                return;
+            }
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert("Harus login sebagai admin!");
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+                return;
+            }
+
+            fetch(`http://localhost:8080/api/pemesanan/admin/findById/${bookingId}`, {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        throw new Error('Booking tidak ditemukan');
+                    }
+                    throw new Error('Gagal mencari booking');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const resultDiv = document.getElementById('searchBookingResult');
+                if (data.success) {
+                    const booking = data.data;
+                    const userId = booking.user ? booking.user.id : (booking.userId || 'Tidak tersedia');
+                    const userEmail = booking.user ? booking.user.email : (booking.userEmail || 'Tidak tersedia');
+                    const hotelId = booking.hotel ? booking.hotel.id : (booking.hotelId || 'Tidak tersedia');
+                    const hotelName = booking.hotel ? booking.hotel.namaHotel : 'Nama hotel tidak tersedia';
+                    const totalHarga = booking.totalHarga ? `Rp ${booking.totalHarga.toLocaleString('id-ID')}` : 'Tidak tersedia';
+                    
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <h5>Booking Ditemukan</h5>
+                            <p><strong>ID Booking:</strong> #${booking.id}</p>
+                            <p><strong>ID User:</strong> ${userId}</p>
+                            <p><strong>Email:</strong> ${userEmail}</p>
+                            <p><strong>ID Hotel:</strong> ${hotelId} (${hotelName})</p>
+                            <p><strong>Periode:</strong> ${booking.tanggalMulai} s/d ${booking.tanggalSelesai}</p>
+                            <p><strong>Total Harga:</strong> ${totalHarga}</p>
+                            <p><strong>Status:</strong> ${booking.status}</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-error">
+                            Booking dengan ID ${bookingId} tidak ditemukan
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showAlert(error.message, 'error');
+            });
+        }       
+
+    </script>
+</body>
+</html>

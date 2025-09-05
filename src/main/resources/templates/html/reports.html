@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Pemesanan | HomeStay </title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #00A699;
+      --primary-dark: #00877f;
+      --secondary: #FF5A5F;
+      --dark: #2D333F;
+      --gray-dark: #484848;
+      --gray: #767676;
+      --gray-light: #DDDDDD;
+      --gray-lighter: #F7F7F7;
+      --white: #FFFFFF;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+      --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.16);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Circular', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+      background-color: var(--gray-lighter);
+      color: var(--gray-dark);
+      line-height: 1.6;
+      padding: 20px 0;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .page-title {
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .page-title i {
+      color: var(--primary);
+      margin-right: 12px;
+      font-size: 30px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo span {
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .logo-icon {
+      margin-right: 8px;
+      font-size: 26px;
+    }
+
+    .card {
+      border: none;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+    }
+
+    .card-header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--gray-light);
+      padding: 18px 24px;
+      border-radius: var(--radius) var(--radius) 0 0 !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-title i {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-bottom: 0;
+    }
+
+    .table th {
+      background-color: var(--primary);
+      color: white;
+      font-weight: 600;
+      padding: 16px;
+      text-align: left;
+      border: none;
+      position: sticky;
+      top: 0;
+    }
+
+    .table td {
+      padding: 14px 16px;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .table tbody tr {
+      transition: var(--transition);
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(0, 166, 153, 0.05);
+    }
+
+    .table tfoot {
+      background-color: var(--gray-lighter);
+    }
+
+    .table tfoot td {
+      font-weight: 700;
+      border-top: 2px solid var(--gray-light);
+      font-size: 16px;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-aktif {
+      background-color: #E4F5E9;
+      color: #0A5229;
+    }
+
+    .status-selesai {
+      background-color: #e2e3e5;
+      color: #383d41;
+    }
+
+    .status-dibatalkan {
+      background-color: #FCE8E8;
+      color: #7B0B1D;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-outline-primary {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .summary-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-title {
+      font-size: 16px;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .summary-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .filter-section {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+      
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .btn {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      
+      .table {
+        font-size: 14px;
+      }
+      
+      .table th, 
+      .table td {
+        padding: 10px 12px;
+      }
+    }
+
+    .back-button {
+      margin-bottom: 20px;
+    }
+
+    .back-button a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .back-button a:hover {
+      color: var(--primary-dark);
+    }
+
+    .back-button i {
+      margin-right: 8px;
+    }
+
+    /* Styles for PDF */
+    .pdf-container {
+      font-family: Arial, sans-serif;
+      max-width: 100%;
+      padding: 20px;
+    }
+
+    .pdf-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #00A699;
+    }
+
+    .pdf-title {
+      font-size: 24px;
+      color: #2D333F;
+      margin-bottom: 5px;
+    }
+
+    .pdf-subtitle {
+      font-size: 16px;
+      color: #767676;
+    }
+
+    .pdf-logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #00A699;
+      margin-bottom: 10px;
+    }
+
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .pdf-table th {
+      background-color: #00A699;
+      color: white;
+      padding: 10px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+
+    .pdf-table td {
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+    }
+
+    .pdf-table tfoot td {
+      font-weight: bold;
+      background-color: #f9f9f9;
+    }
+
+    .pdf-footer {
+      margin-top: 30px;
+      text-align: right;
+      font-size: 14px;
+      color: #767676;
+    }
+
+    .pdf-summary {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .pdf-summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .pdf-summary-label {
+      font-weight: bold;
+      color: #2D333F;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="back-button">
+      <a href="/src/main/resources/templates/html/home-admin.html">
+        <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+      </a>
+    </div>
+
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-chart-line"></i>Laporan Pemesanan
+      </h1>
+      <a href="/src/main/resources/templates/html/home-admin.html" class="logo">
+        <i class="fas fa-home logo-icon"></i>Home<span>Stay</span>
+      </a>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4">
+        <div class="summary-card">
+          <div class="summary-title">Total Pemesanan</div>
+          <div class="summary-value" id="totalPemesanan">0</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-card">
+          <div class="summary-title">Pemesanan Aktif</div>
+          <div class="summary-value" id="pemesananAktif">0</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-card">
+          <div class="summary-title">Total Uang Masuk</div>
+          <div class="summary-value" id="totalUangSummary">Rp 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3 class="filter-title"><i class="fas fa-filter"></i> Filter Laporan</h3>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label for="statusFilter" class="form-label">Status Pemesanan</label>
+          <select class="form-select" id="statusFilter">
+            <option value="all">Semua Status</option>
+            <option value="AKTIF">Aktif</option>
+            <option value="SELESAI">Selesai</option>
+            <option value="DIBATALKAN">Dibatalkan</option>
+          </select>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label for="sortBy" class="form-label">Urutkan Berdasarkan</label>
+          <select class="form-select" id="sortBy">
+            <option value="tanggal">Tanggal (Terbaru)</option>
+            <option value="jumlah">Jumlah (Tertinggi)</option>
+            <option value="status">Status</option>
+          </select>
+        </div>
+        <div class="col-md-4 mb-3 d-flex align-items-end">
+          <button class="btn btn-primary w-100" onclick="applyFilters()">
+            <i class="fas fa-check"></i> Terapkan Filter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-table"></i> Daftar Pemesanan</h2>
+        <div class="action-buttons">
+          <button class="btn btn-outline-primary" onclick="window.print()">
+            <i class="fas fa-print"></i> Cetak
+          </button>
+          <button class="btn btn-primary" onclick="generatePDF()">
+            <i class="fas fa-download"></i> Download PDF
+          </button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>ID Hotel</th>
+              <th>Nama Hotel</th>
+              <th>ID User</th>
+              <th>Email User</th>
+              <th>Status</th>
+              <th>Uang Masuk</th>
+            </tr>
+          </thead>
+          <tbody id="laporan-list"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5" class="text-end"><strong>Total Uang Masuk:</strong></td>
+              <td id="totalUangMasuk">Rp 0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden container for PDF content -->
+  <div id="pdf-content" style="display: none;">
+    <div class="pdf-container">
+      <div class="pdf-header">
+        <div class="pdf-logo">HomeStay </div>
+        <h1 class="pdf-title">Laporan Pemesanan</h1>
+        <div class="pdf-subtitle" id="pdf-date-range">Periode: -</div>
+      </div>
+      
+      <div class="pdf-summary">
+        <div class="pdf-summary-item">
+          <span class="pdf-summary-label">Total Pemesanan:</span>
+          <span id="pdf-total-pemesanan">0</span>
+        </div>
+        <div class="pdf-summary-item">
+          <span class="pdf-summary-label">Pemesanan Aktif:</span>
+          <span id="pdf-pemesanan-aktif">0</span>
+        </div>
+        <div class="pdf-summary-item">
+          <span class="pdf-summary-label">Total Uang Masuk:</span>
+          <span id="pdf-total-uang">Rp 0</span>
+        </div>
+      </div>
+      
+      <table class="pdf-table">
+        <thead>
+          <tr>
+            <th>ID Hotel</th>
+            <th>Nama Hotel</th>
+            <th>ID User</th>
+            <th>Email User</th>
+            <th>Status</th>
+            <th>Uang Masuk</th>
+          </tr>
+        </thead>
+        <tbody id="pdf-laporan-list"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" style="text-align: right;"><strong>Total Uang Masuk:</strong></td>
+            <td id="pdf-total-uang-masuk">Rp 0</td>
+          </tr>
+        </tfoot>
+      </table>
+      
+      <div class="pdf-footer">
+        <p>Dicetak pada: <span id="pdf-print-date"></span></p>
+        <p>&copy; 2025 HomeStay . All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    // Initialize jsPDF
+    window.jsPDF = window.jspdf.jsPDF;
+    
+    let laporanData = [];
+
+    async function loadLaporan() {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+          alert("Harus login sebagai admin!");
+          window.location.href = '/src/main/resources/templates/html/regis.html';
+          return;
+        }
+
+        const res = await fetch("http://localhost:8080/api/laporan", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+
+        const resp = await res.json();
+        if (!resp.success) throw new Error(resp.message);
+
+        laporanData = resp.data;
+        displayLaporan(laporanData);
+        updateSummary(laporanData);
+
+      } catch (e) {
+        console.error("Error laporan:", e);
+        alert("Gagal load laporan: " + e.message);
+      }
+    }
+
+    function displayLaporan(data) {
+      const tbody = document.getElementById("laporan-list");
+      tbody.innerHTML = "";
+
+      let total = 0;
+      let totalPemesanan = data.length;
+      let pemesananAktif = 0;
+
+      data.forEach(item => {
+        const uangMasuk = item.jumlahDibayar || 0;
+        total += uangMasuk;
+        
+        if (item.status === 'AKTIF') {
+          pemesananAktif++;
+        }
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.hotel?.id || "-"}</td>
+          <td>${item.hotel?.namaHotel || "-"}</td>
+          <td>${item.user?.id || "-"}</td>
+          <td>${item.user?.email || "-"}</td>
+          <td><span class="status-badge status-${(item.status || '').toLowerCase()}">${item.status}</span></td>
+          <td>Rp ${uangMasuk.toLocaleString("id-ID")}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById("totalUangMasuk").textContent = `Rp ${total.toLocaleString("id-ID")}`;
+      document.getElementById("totalPemesanan").textContent = totalPemesanan;
+      document.getElementById("pemesananAktif").textContent = pemesananAktif;
+      document.getElementById("totalUangSummary").textContent = `Rp ${total.toLocaleString("id-ID")}`;
+    }
+
+    function updateSummary(data) {
+      const totalPemesanan = data.length;
+      const pemesananAktif = data.filter(item => item.status === 'AKTIF').length;
+      const totalUang = data.reduce((sum, item) => sum + (item.jumlahDibayar || 0), 0);
+      
+      document.getElementById("totalPemesanan").textContent = totalPemesanan;
+      document.getElementById("pemesananAktif").textContent = pemesananAktif;
+      document.getElementById("totalUangSummary").textContent = `Rp ${totalUang.toLocaleString("id-ID")}`;
+    }
+
+    function applyFilters() {
+      const statusFilter = document.getElementById("statusFilter").value;
+      const sortBy = document.getElementById("sortBy").value;
+      
+      let filteredData = laporanData;
+      
+      if (statusFilter !== "all") {
+        filteredData = filteredData.filter(item => item.status === statusFilter);
+      }
+      
+      switch(sortBy) {
+        case "jumlah":
+          filteredData.sort((a, b) => (b.jumlahDibayar || 0) - (a.jumlahDibayar || 0));
+          break;
+        case "status":
+          filteredData.sort((a, b) => a.status.localeCompare(b.status));
+          break;
+        case "tanggal":
+        default:
+          break;
+      }
+      
+      displayLaporan(filteredData);
+    }
+
+    function generatePDF() {
+      // Update the PDF content with current data
+      updatePDFContent();
+      
+      // Get the PDF content
+      const pdfElement = document.getElementById('pdf-content');
+      
+      // Use html2canvas to capture the content
+      html2canvas(pdfElement).then(canvas => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const imgWidth = 210; // A4 width in mm
+        const pageHeight = 295; // A4 height in mm
+        const imgHeight = canvas.height * imgWidth / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
+        
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+        
+        // Add more pages if needed
+        while (heightLeft >= 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+        
+        // Download the PDF
+        pdf.save('Laporan_Pemesanan_HomeStay_.pdf');
+      });
+    }
+
+    function updatePDFContent() {
+      // Set current date
+      const now = new Date();
+      document.getElementById('pdf-print-date').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }) + ' ' + now.toLocaleTimeString('id-ID');
+      
+      // Set date range (you might need to adjust this based on your data)
+      document.getElementById('pdf-date-range').textContent = 'Periode: ' + 
+        new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      
+      // Update summary in PDF
+      document.getElementById('pdf-total-pemesanan').textContent = document.getElementById('totalPemesanan').textContent;
+      document.getElementById('pdf-pemesanan-aktif').textContent = document.getElementById('pemesananAktif').textContent;
+      document.getElementById('pdf-total-uang').textContent = document.getElementById('totalUangSummary').textContent;
+      document.getElementById('pdf-total-uang-masuk').textContent = document.getElementById('totalUangMasuk').textContent;
+      
+      // Update table content in PDF
+      const pdfTbody = document.getElementById('pdf-laporan-list');
+      pdfTbody.innerHTML = '';
+      
+      const rows = document.querySelectorAll('#laporan-list tr');
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        const pdfRow = document.createElement('tr');
+        
+        // Copy cell content (skip the status badge)
+        for (let i = 0; i < cells.length; i++) {
+          // For status column (index 4), extract just the text without HTML
+          if (i === 4) {
+            const statusText = cells[i].textContent;
+            pdfRow.innerHTML += `<td>${statusText}</td>`;
+          } else {
+            pdfRow.innerHTML += `<td>${cells[i].textContent}</td>`;
+          }
+        }
+        
+        pdfTbody.appendChild(pdfRow);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", loadLaporan);
+  </script>
+</body>
+</html>

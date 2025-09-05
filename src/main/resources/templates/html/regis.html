@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register & Verifikasi - HomeStay </title>
+<style>
+body { font-family: Arial, sans-serif; background: #f8f9fa; display: flex; justify-content: center; align-items: center; height: 100vh; }
+.container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 350px; }
+h2 { text-align: center; margin-bottom: 20px; color: #484848; }
+input, button { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #ccc; }
+button { background-color: #00a699; color: #fff; border: none; cursor: pointer; font-size: 16px; }
+button:hover { background-color: #00877f; }
+.message { text-align: center; margin-top: 10px; font-weight: bold; }
+.message.success { color: green; }
+.message.error { color: red; }
+.switch-btn { background: none; border: none; color: #00a699; cursor: pointer; text-decoration: underline; margin-top: -10px; }
+.input-error { border-color: red; }
+.error-text { color: red; font-size: 12px; margin-top: -10px; margin-bottom: 10px; text-align: left; }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <form id="regisForm">
+        <h2>Registrasi Akun</h2>
+        <input type="text" id="regName" placeholder="Nama" required>
+        <div id="regNameError" class="error-text"></div>
+        
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <div id="regEmailError" class="error-text"></div>
+        
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <div id="regPasswordError" class="error-text"></div>
+        
+        <button type="submit">Daftar</button>
+        <p class="message" id="regMessage"></p>
+        <button type="button" class="switch-btn" onclick="showLogin()">Sudah punya akun? Login</button>
+    </form>
+
+    <form id="tokenForm" style="display:none;">
+        <h2>Verifikasi Akun</h2>
+        <p>Token verifikasi telah dikirim ke: <span id="emailDisplay"></span></p>
+        <input type="text" id="tokenInput" placeholder="Masukkan token dari email" required>
+        <button type="submit">Verifikasi</button>
+        <p class="message" id="tokenMessage"></p>
+        <button type="button" class="switch-btn" onclick="showLogin()">Kembali ke Login</button>
+    </form>
+
+    <form id="loginForm" style="display:none;">
+        <h2>Login Akun</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <div id="loginEmailError" class="error-text"></div>
+        
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <div id="loginPasswordError" class="error-text"></div>
+        
+        <button type="submit">Login</button>
+        <p class="message" id="loginMessage"></p>
+        <button type="button" class="switch-btn" onclick="showRegis()">Belum punya akun? Daftar</button>
+        <p style="text-align: center; margin-top: 15px;">
+            <a href="forgot-password.html">Lupa password?</a>
+        </p>
+    </form>
+</div>
+
+<script>
+
+function showRegis(){
+    document.getElementById("regisForm").style.display = "block";
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("tokenForm").style.display = "none";
+    clearErrors();
+}
+
+function showLogin(){
+    document.getElementById("regisForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("tokenForm").style.display = "none";
+    clearErrors();
+}
+
+function showTokenForm() {
+    document.getElementById("regisForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("tokenForm").style.display = "block";
+    
+    const pendingEmail = sessionStorage.getItem('pendingVerificationEmail');
+    if (pendingEmail) {
+        const emailDisplay = document.getElementById("emailDisplay");
+        if (emailDisplay) {
+            emailDisplay.textContent = pendingEmail;
+        }
+    }
+}
+
+function clearErrors() {
+    const errorElements = document.querySelectorAll('.error-text');
+    errorElements.forEach(el => el.textContent = '');
+    
+    const inputErrors = document.querySelectorAll('.input-error');
+    inputErrors.forEach(el => el.classList.remove('input-error'));
+}
+
+// === VALIDASI BARU ===
+function validateName(name) {
+    const errors = [];
+
+    if (name.length < 3) {
+        errors.push("Nama harus minimal 3 huruf");
+    }
+    if (!/^[A-Za-z]+$/.test(name)) {
+        errors.push("Nama hanya boleh berisi huruf tanpa angka atau simbol");
+    }
+
+    return {
+        isValid: errors.length === 0,
+        errors: errors
+    };
+}
+
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const isValid = emailRegex.test(email);
+    
+    return {
+        isValid: isValid,
+        errors: isValid ? [] : ["Format email tidak valid"]
+    };
+}
+
+function validatePassword(password) {
+    const errors = [];
+
+    if (password.length < 6) {
+        errors.push("Password minimal 6 karakter");
+    }
+    if (!/[A-Za-z]/.test(password)) {
+        errors.push("Password harus mengandung huruf");
+    }
+    if (!/\d/.test(password)) {
+        errors.push("Password harus mengandung angka");
+    }
+    if (!/[^A-Za-z0-9]/.test(password)) {
+        errors.push("Password harus mengandung simbol");
+    }
+
+    return {
+        isValid: errors.length === 0,
+        errors: errors
+    };
+}
+// === END VALIDASI BARU ===
+
+function showError(inputId, errorId, errors) {
+    const inputElement = document.getElementById(inputId);
+    const errorElement = document.getElementById(errorId);
+    
+    if (inputElement && errorElement) {
+        inputElement.classList.add('input-error');
+        errorElement.textContent = errors.join(', ');
+    }
+}
+
+function removeError(inputId, errorId) {
+    const inputElement = document.getElementById(inputId);
+    const errorElement = document.getElementById(errorId);
+    
+    if (inputElement && errorElement) {
+        inputElement.classList.remove('input-error');
+        errorElement.textContent = '';
+    }
+}
+
+// === VALIDASI OTOMATIS SAAT INPUT BLUR ===
+document.getElementById('regName').addEventListener('blur', function() {
+    const name = this.value;
+    if (name.trim() === '') {
+        removeError('regName', 'regNameError');
+        return;
+    }
+    const validation = validateName(name);
+    if (!validation.isValid) {
+        showError('regName', 'regNameError', validation.errors);
+    } else {
+        removeError('regName', 'regNameError');
+    }
+});
+
+document.getElementById('regEmail').addEventListener('blur', function() {
+    const email = this.value;
+    if (email.trim() === '') {
+        removeError('regEmail', 'regEmailError');
+        return;
+    }
+    const validation = validateEmail(email);
+    if (!validation.isValid) {
+        showError('regEmail', 'regEmailError', validation.errors);
+    } else {
+        removeError('regEmail', 'regEmailError');
+    }
+});
+
+document.getElementById('regPassword').addEventListener('blur', function() {
+    const password = this.value;
+    if (password.trim() === '') {
+        removeError('regPassword', 'regPasswordError');
+        return;
+    }
+    const validation = validatePassword(password);
+    if (!validation.isValid) {
+        showError('regPassword', 'regPasswordError', validation.errors);
+    } else {
+        removeError('regPassword', 'regPasswordError');
+    }
+});
+
+document.getElementById('loginEmail').addEventListener('blur', function() {
+    const email = this.value;
+    if (email.trim() === '') {
+        removeError('loginEmail', 'loginEmailError');
+        return;
+    }
+    const validation = validateEmail(email);
+    if (!validation.isValid) {
+        showError('loginEmail', 'loginEmailError', validation.errors);
+    } else {
+        removeError('loginEmail', 'loginEmailError');
+    }
+});
+
+document.getElementById('loginPassword').addEventListener('blur', function() {
+    const password = this.value;
+    if (password.trim() === '') {
+        removeError('loginPassword', 'loginPasswordError');
+        return;
+    }
+    const validation = validatePassword(password);
+    if (!validation.isValid) {
+        showError('loginPassword', 'loginPasswordError', validation.errors);
+    } else {
+        removeError('loginPassword', 'loginPasswordError');
+    }
+});
+
+// REGIS
+
+document.getElementById("regisForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const name = document.getElementById("regName").value;
+    const email = document.getElementById("regEmail").value;
+    const password = document.getElementById("regPassword").value;
+    const messageEl = document.getElementById("regMessage");
+    
+    const nameValidation = validateName(name);
+    const emailValidation = validateEmail(email);
+    const passwordValidation = validatePassword(password);
+    
+    let hasError = false;
+    
+    if (!nameValidation.isValid) {
+        showError('regName', 'regNameError', nameValidation.errors);
+        hasError = true;
+    }
+    
+    if (!emailValidation.isValid) {
+        showError('regEmail', 'regEmailError', emailValidation.errors);
+        hasError = true;
+    }
+    
+    if (!passwordValidation.isValid) {
+        showError('regPassword', 'regPasswordError', passwordValidation.errors);
+        hasError = true;
+    }
+    
+    if (hasError) {
+        messageEl.textContent = "Terdapat kesalahan dalam pengisian form.";
+        messageEl.className = "message error";
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:8080/api/auth/regis", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        console.log("Response status:", response.status);
+        
+        const responseText = await response.text();
+        console.log("Response text:", responseText);
+
+        let responseData;
+        try {
+            responseData = JSON.parse(responseText);
+        } catch (parseError) {
+            console.error("Gagal parse JSON:", parseError);
+            messageEl.textContent = "Format response tidak valid: " + responseText;
+            messageEl.className = "message error";
+            return;
+        }
+
+        if (response.ok) {
+            messageEl.textContent = "Registrasi berhasil! Silakan cek email untuk token verifikasi.";
+            messageEl.className = "message success";
+            
+            sessionStorage.setItem('pendingVerificationEmail', email);
+            showTokenForm();
+        } else {
+            messageEl.textContent = responseData.message || "Registrasi gagal!";
+            messageEl.className = "message error";
+        }
+    } catch (err) {
+        console.error(err);
+        messageEl.textContent = "Terjadi kesalahan koneksi.";
+        messageEl.className = "message error";
+    }
+});
+
+// ==== TOKEN VERIFICATION ====
+document.getElementById("tokenForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    const token = document.getElementById("tokenInput").value;
+    const messageEl = document.getElementById("tokenMessage");
+
+    try {
+        const res = await fetch(`http://localhost:8080/api/auth/verify?token=${token}`, {
+            method: "GET"
+        });
+        
+        if(res.ok){
+            const data = await res.text();
+            messageEl.textContent = "Verifikasi berhasil! Silakan login.";
+            messageEl.className = "message success";
+            
+            sessionStorage.removeItem('pendingVerificationEmail');
+            
+            setTimeout(() => {
+                showLogin();
+            }, 2000);
+            
+        } else {
+            const errorData = await res.json();
+            messageEl.textContent = errorData.message || "Token tidak valid!";
+            messageEl.className = "message error";
+        }
+    } catch(err){
+        console.error(err);
+        messageEl.textContent = "Gagal koneksi ke server";
+        messageEl.className = "message error";
+    }
+});
+
+// ==== LOGIN ====
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+    const messageEl = document.getElementById("loginMessage");
+    
+    const emailValidation = validateEmail(email);
+    const passwordValidation = validatePassword(password);
+    
+    let hasError = false;
+    
+    if (!emailValidation.isValid) {
+        showError('loginEmail', 'loginEmailError', emailValidation.errors);
+        hasError = true;
+    }
+    
+    if (!passwordValidation.isValid) {
+        showError('loginPassword', 'loginPasswordError', passwordValidation.errors);
+        hasError = true;
+    }
+    
+    if (hasError) {
+        messageEl.textContent = "Terdapat kesalahan dalam pengisian form.";
+        messageEl.className = "message error";
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:8080/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+        if(res.ok){
+            const data = await res.json();
+            localStorage.setItem("token", data.token);
+            messageEl.textContent = "Login sukses!";
+            messageEl.className = "message success";
+            if (data.role === "ADMIN") {
+                window.location.href = "home-admin.html";
+            } else {
+                window.location.href = "home.html";
+            }
+
+        } else {
+            const errorData = await res.json();
+            messageEl.textContent = errorData.message || "Login gagal!";
+            messageEl.className = "message error";
+        }
+    } catch(err){
+        console.error(err);
+        messageEl.textContent = "Inputan tidak valid atau koneksi gagal";
+        messageEl.className = "message error";
+    }
+});
+
+// Inisialisasi tampilan awal
+showRegis();
+</script>
+</body>
+</html>

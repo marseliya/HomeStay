@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeStay - Tempat Menginap Terbaik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #00a699 0%, #007a87 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #ffd700;
+        }
+        
+        /* Navigation */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .main-nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin-right: 20px;
+        }
+        
+        .nav-list a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 8px 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-list a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd700;
+            transition: width 0.3s;
+        }
+        
+        .nav-list a:hover::after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .user-menu:hover {
+            transform: scale(1.1);
+        }
+                
+        /* Search Container */
+        .search-container {
+            background: linear-gradient(to right, #ffffff, #f8fafc);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin: 40px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .search-container input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-container input:focus {
+            outline: none;
+            border-color: #00a699;
+            box-shadow: 0 0 0 3px rgba(0, 166, 153, 0.2);
+        }
+        
+        .search-container button {
+            padding: 15px 25px;
+            background: linear-gradient(to right, #00a699, #007a87);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 166, 153, 0.3);
+        }
+        
+        .search-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 166, 153, 0.4);
+        }
+        
+        /* Section title */
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 50px 0 25px;
+            text-align: center;
+            color: #1e293b;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #00a699, #007a87);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Alert Styles */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .alert-success {
+            background-color: #f0fff4;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        
+        .alert-error {
+            background-color: #fff5f5;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+        
+        .alert-info {
+            background-color: #ebf8ff;
+            color: #2c5282;
+            border: 1px solid #90cdf4;
+        }
+        
+        .alert-warning {
+            background-color: #fffbeb;
+            color: #744210;
+            border: 1px solid #faf089;
+        }
+        
+        /* Hotel Grid */
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hotel-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f1f5f9;
+        }
+        
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .hotel-card:hover .hotel-image img {
+            transform: scale(1.08);
+        }
+        
+        .hotel-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(to right, #00a699, #007a87);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hotel-details {
+            padding: 20px;
+        }
+        
+        .hotel-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+        
+        .hotel-price {
+            color: #00a699;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .hotel-location {
+            color: #64748b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .hotel-description {
+            color: #64748b;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+        }
+        
+        .rating-value {
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        .btn-detail {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #00a699, #007a87);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        
+        .btn-detail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 166, 153, 0.3);
+        }
+        
+        /* Best seller highlight */
+        #bestSellerList .hotel-card {
+            border: 2px solid rgba(0, 166, 153, 0.15);
+            position: relative;
+        }
+        
+        #bestSellerList .hotel-card::before {
+            content: "🔥 Terlaris";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            grid-column: 1 / -1;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 166, 153, 0.2);
+            border-radius: 50%;
+            border-top-color: #00a699;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .pagination button {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #00a699, #007a87);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 166, 153, 0.3);
+        }
+        
+        .pagination button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 166, 153, 0.4);
+        }
+        
+        .pagination button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .pagination span {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .filter-popup {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .filter-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+}
+
+
+        
+        /* Popup alert */
+        .popup {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 15px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .popup.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+        
+        .popup.ok {
+            background: linear-gradient(to right, #00a699, #007a87);
+        }
+        
+        .popup.warn {
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, #1e293b, #0f172a);
+            color: #cbd5e1;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #fff;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, #00a699, #007a87);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: #00a699;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(to right, #00a699, #007a87);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .copyright p {
+            color: #94a3b8;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .footer-bottom-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: #00a699;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #00a699 0%, #007a87 100%);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+                max-height: 0;
+                transition: max-height 0.4s ease;
+            }
+        
+            .main-nav.active {
+                max-height: 300px;
+                padding: 15px 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                padding: 0 20px;
+                gap: 0;
+            }
+            
+            .nav-list li {
+                margin: 10px 0;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-container input, 
+            .search-container button {
+                width: 100%;
+            }
+            
+            .hotel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-bottom-links {
+                justify-content: center;
+            }
+        }
+</style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">Home<span>Stay</span></a>
+
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="/src/main/resources/templates/html/profile.html">Profile</a></li>
+                        <li id="logOutBtn">
+                            <a href="#">Log Out</a>
+                        </li>
+                    </ul>
+                </nav>
+            
+                <button class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                        
+                <div class="user-menu" id="userMenu">
+                    <i class="fas fa-user-circle" id="profile-icon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="container">
+          <div id="alertBox"></div>
+      
+          <!-- Search box -->
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              class="form-control"
+              placeholder="Cari hotel berdasarkan nama disini..."
+            />
+            <button class="btn btn-primary" onclick="searchHotels()">
+              <i class="fas fa-search"></i> Cari
+            </button>
+          </div>
+
+          <!-- Tombol Filter -->
+        <button class="btn btn-secondary" onclick="openFilterPopup()">
+            <i class="fas fa-filter"></i> Filter
+        </button>
+
+        <!-- Popup Filter -->
+        <div id="filterPopup" class="filter-popup">
+            <div class="filter-content">
+                <h3>Filter Hotel</h3>
+
+                <label>Range Harga:</label>
+                <select id="priceRange" class="form-control">
+                    <option value="all">Semua</option>
+                    <option value="100-300">100K - 300K</option>
+                    <option value="301-700">301K - 700K</option>
+                    <option value="700+">700K+</option>
+                </select>
+
+                <label>Bintang:</label>
+                <select id="starFilter" class="form-control">
+                    <option value="all">Semua</option>
+                    <option value="1">★ 1</option>
+                    <option value="2">★ 2</option>
+                    <option value="3">★ 3</option>
+                    <option value="4">★ 4</option>
+                    <option value="5">★ 5</option>
+                </select>
+
+                <div class="filter-actions">
+                    <button class="btn btn-primary" onclick="applyFilter()">Selesai</button>
+                    <button class="btn btn-secondary" onclick="closeFilterPopup()">Batal</button>
+                </div>
+            </div>
+        </div>
+
+      
+          <!-- 🔍 Hasil Pencarian -->
+          <div id="searchSection" style="display:none;">
+            <h2 class="section-title">Hasil Pencarian</h2>
+            <div class="hotel-grid" id="searchResultList"></div>
+      
+            <div class="pagination" id="searchPagination">
+              <button id="searchPrevBtn" class="btn btn-secondary">Sebelumnya</button>
+              <span id="searchPageInfo">Halaman 1</span>
+              <button id="searchNextBtn" class="btn btn-secondary">Selanjutnya</button>
+            </div>
+          </div>
+      
+          <!-- Hotel Terlaris -->
+          <h2 class="section-title">Hotel Terlaris</h2>
+          <div class="hotel-grid" id="bestSellerList"></div>
+      
+          <!-- Rekomendasi -->
+          <h2 class="section-title">Rekomendasi Hotel</h2>
+          <div class="hotel-grid" id="hotelList">
+            <div class="loading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+      
+          <div class="pagination" id="recommendPagination">
+            <button id="prevBtn" class="btn btn-secondary">Sebelumnya</button>
+            <span id="pageInfo">Halaman 1</span>
+            <button id="nextBtn" class="btn btn-secondary">Selanjutnya</button>
+          </div>
+        </div>
+      </main>
+      
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about">Cara Kerja</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/careers">Karir</a></li>
+                        <li><a href="/media">Pusat Media</a></li>
+                        <li><a href="/investors">Investor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Komunitas</h3>
+                    <ul class="footer-links">
+                        <li><a href="/diversity">Keberagaman & Kepemilikan</a></li>
+                        <li><a href="/accessibility">Aksesibilitas</a></li>
+                        <li><a href="/referrals">Referensi</a></li>
+                        <li><a href="/affiliate">Program Afiliasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jadi Host</h3>
+                    <ul class="footer-links">
+                        <li><a href="/hosting">Host Homestay</a></li>
+                        <li><a href="/experience-hosting">Host Pengalaman</a></li>
+                        <li><a href="/online-hosting">Host Online</a></li>
+                        <li><a href="/host-resources">Sumber Daya Host</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dukungan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Informasi demo</a></li>
+                        <li><a href="#">Opsi Pembatalan</a></li>
+                        <li><a href="#">Dukungan Keluarga</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 HomeStay. All rights reserved.</p>
+                </div>
+                
+                <div class="footer-bottom-links">
+                    <a href="/privacy">Privasi</a>
+                    <a href="/terms">Syarat & Ketentuan</a>
+                    <a href="/sitemap">Peta Situs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="popup" id="popup"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        const API_HOTEL = `${API_BASE}/hotel/findAll`;
+        const token = localStorage.getItem('token');
+
+        function showAlert(msg, type = 'ok') {
+            const popup = document.getElementById("popup");
+            popup.textContent = msg;
+            popup.className = "popup " + type;
+            popup.classList.add("show");
+            setTimeout(() => {
+                popup.classList.remove("show");
+            }, 3000);
+        }
+
+        function authHeader() {
+            if (!token) return {};
+            return { 
+                'Authorization': 'Bearer ' + token,
+                'Content-Type': 'application/json'
+            };
+        }
+
+        function requireLogin(action = 'mengakses fitur ini') {
+            if (!token) {
+                showAlert(`Silakan login terlebih dahulu untuk ${action}`, 'warn');
+                return false;
+            }
+            return true;
+        }
+
+        document.getElementById("logOutBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            
+            // Hapus token
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            localStorage.removeItem("userId");
+
+            // Arahkan manual ke regis.html
+            window.location.href = "/src/main/resources/templates/html/regis.html";
+        });
+
+        let page = 0;
+        let size = 6;
+        let totalPages = 20;
+        let allHotels = [];
+        let filteredHotels = [];
+        let searchPage = 0;
+
+
+        const searchInput = document.getElementById('searchInput');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageInfo = document.getElementById('pageInfo');
+        const perPage = 6; 
+
+        const hotelList = document.getElementById("hotelList");
+        const bestSellerList = document.getElementById("bestSellerList");
+        const searchSection = document.getElementById("searchSection");
+        const searchResultList = document.getElementById("searchResultList");
+
+
+        function rupiah(v) {
+            if (v == null) return '-';
+            try { 
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    maximumFractionDigits: 0
+                }).format(v); 
+            } catch { 
+                return v; 
+            }
+        }
+
+        function generateStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+            const emptyStars = 5 - fullStars - halfStar;
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) stars += '<i class="fas fa-star"></i>';
+            if (halfStar) stars += '<i class="fas fa-star-half-alt"></i>';
+            for (let i = 0; i < emptyStars; i++) stars += '<i class="far fa-star"></i>';
+            return stars;
+        }
+
+        // Fungsi untuk menangani gambar error
+        function handleImageError(img) {
+            img.onerror = null;
+            img.src = "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80";
+            img.alt = "Gambar hotel tidak tersedia";
+        }
+
+        async function loadHotels() {
+            try {
+                const res = await fetch(API_HOTEL);
+                if (!res.ok) { 
+                    showDummyHotels();
+                    return;
+                }
+                const data = await res.json();
+                allHotels = data.content || data.data || data;
+                if (!Array.isArray(allHotels)) {
+                    showDummyHotels();
+                    return;
+                }
+                // tampilkan rekomendasi & terlaris
+                showRecommendedHotels();
+                showBestSellerHotels();
+            } catch (e) {
+                console.error(e);
+                showDummyHotels();
+            }
+        }
+
+        function showDummyHotels() {
+            allHotels = [
+                { id: 1, namaHotel: "The Grand Bali Resort", deskripsi: "Resort mewah dengan pemandangan laut yang menakjubkan dan fasilitas lengkap.", hargaPerMalam: 1250000, gambarUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80", rating: 4.8, tersedia: true, lokasi: "Bali" },
+                { id: 2, namaHotel: "Jakarta City Hotel", deskripsi: "Hotel bintang 5 di pusat bisnis Jakarta dengan akses ke pusat perbelanjaan.", hargaPerMalam: 850000, gambarUrl: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=800&q=80", rating: 4.5, tersedia: true, lokasi: "Jakarta" },
+                { id: 3, namaHotel: "Yogyakarta Heritage Stay", deskripsi: "Pengalaman menginap autentik Jawa dengan arsitektur tradisional dan keramahan khas.", hargaPerMalam: 550000, gambarUrl: "https://images.unsplash.com/photo-1558901357-ca41e027e43a?auto=format&fit=crop&w=800&q=80", rating: 4.7, tersedia: true, lokasi: "Yogyakarta" },
+                { id: 4, namaHotel: "Bandung Cozy Inn", deskripsi: "Penginapan nyaman di Bandung dengan udara sejuk dan dekat dengan objek wisata.", hargaPerMalam: 450000, gambarUrl: "https://images.unsplash.com/photo-1582719471384-894fbb16eebf?auto=format&fit=crop&w=800&q=80", rating: 3.9, tersedia: true, lokasi: "Bandung" },
+                { id: 5, namaHotel: "Lombok Beach Retreat", deskripsi: "Villa eksklusif di pantai Lombok dengan pemandangan langsung ke laut.", hargaPerMalam: 980000, gambarUrl: "https://images.unsplash.com/photo-1516496636080-14fb876e029d?auto=format&fit=crop&w=800&q=80", rating: 4.6, tersedia: true, lokasi: "Lombok" },
+                { id: 6, namaHotel: "Surabaya Business Hotel", deskripsi: "Hotel nyaman untuk pebisnis di Surabaya dengan meeting room dan fasilitas lengkap.", hargaPerMalam: 650000, gambarUrl: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80", rating: 4.2, tersedia: true, lokasi: "Surabaya" }
+            ];
+            showRecommendedHotels();
+            showBestSellerHotels();
+            showAlert('Menampilkan data contoh hotel. Login untuk melihat data lengkap.', 'warn');
+        }
+
+        // ==================== Rekomendasi (rating > 4) ====================
+        function showRecommendedHotels() {
+            filteredHotels = allHotels.filter(h => h.rating > 4);
+            page = 0;
+            updateRecommended();
+        }
+
+        function updateRecommended() {
+            const start = page * perPage;
+            const end = start + perPage;
+            const current = filteredHotels.slice(start, end);
+            renderHotels(current, hotelList);
+            updatePagination("recommend");
+        }
+
+        // ==================== Terlaris (slice awal) ====================
+        function showBestSellerHotels() {
+            const bestSellers = allHotels.slice(0, 6);
+            renderHotels(bestSellers, bestSellerList);
+        }
+
+        // ==================== Render & Pagination ====================
+        function renderHotels(hotels, container) {
+        container.innerHTML = "";
+        if (hotels.length === 0) {
+            container.innerHTML = "<p>Tidak ada hotel ditemukan.</p>";
+            return;
+        }
+
+        hotels.forEach(hotel => {
+            const hotelCard = document.createElement("div");
+            hotelCard.className = "hotel-card";
+            hotelCard.innerHTML = `
+            <div class="hotel-image">
+                <img src="${hotel.gambarUrl}" alt="${hotel.namaHotel}">
+                ${hotel.tersedia
+                ? '<span class="hotel-badge">Tersedia</span>'
+                : '<span class="hotel-badge" style="background-color: #6c757d;">Penuh</span>'}
+            </div>
+            <div class="hotel-details">
+                <div class="hotel-name">${hotel.namaHotel}</div>
+                <div class="hotel-price">${rupiah(hotel.hargaPerMalam)}/malam</div>
+                <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> ${hotel.lokasi}</div>
+                <div class="hotel-description">${hotel.deskripsi}</div>
+                <div class="hotel-rating">
+                <span class="rating-stars">${generateStarRating(hotel.rating)}</span>
+                <span class="rating-value">${hotel.rating}/5</span>
+                </div>
+                <button class="btn-detail" onclick="seeHotel(${hotel.id})">
+                <i class="fas fa-info-circle"></i> Lihat Detail
+                </button>
+            </div>`;
+            container.appendChild(hotelCard);
+        });
+        }
+
+        function updatePagination(type) {
+            if (type === "recommend") {
+                const totalPages = Math.ceil(filteredHotels.length / perPage);
+                document.getElementById("pageInfo").textContent = `Halaman ${page + 1} dari ${totalPages}`;
+                document.getElementById("prevBtn").disabled = page === 0;
+                document.getElementById("nextBtn").disabled = page >= totalPages - 1;
+            } else if (type === "search") {
+                const totalPages = Math.ceil(filteredHotels.length / perPage);
+                document.getElementById("searchPageInfo").textContent = `Halaman ${searchPage + 1} dari ${totalPages}`;
+                document.getElementById("searchPrevBtn").disabled = searchPage === 0;
+                document.getElementById("searchNextBtn").disabled = searchPage >= totalPages - 1;
+            }
+        }
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (page > 0) {
+                page--;
+                updateRecommended();
+            }
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+        const totalPages = Math.ceil(filteredHotels.length / perPage);
+            if (page < totalPages - 1) {
+                page++;
+                updateRecommended();
+            }
+        });
+
+        document.getElementById("searchPrevBtn").addEventListener("click", () => {
+            if (searchPage > 0) {
+                searchPage--;
+                updateSearchResult();
+            }
+        });
+
+        document.getElementById("searchNextBtn").addEventListener("click", () => {
+        const totalPages = Math.ceil(filteredHotels.length / perPage);
+        if (searchPage < totalPages - 1) {
+            searchPage++;
+            updateSearchResult();
+        }
+        });
+
+
+        // ==================== Fitur lain ====================
+
+        function searchHotels() {
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+            if (query === "") {
+                // kalau kosong, sembunyikan hasil search dan tampilkan rekomendasi default
+                searchSection.style.display = "none";
+                showRecommendedHotels();
+                return;
+            }
+
+            filteredHotels = allHotels.filter(hotel => {
+                const matchQuery =
+                    (hotel.namaHotel && hotel.namaHotel.toLowerCase().includes(query)) ||
+                    (hotel.lokasi && hotel.lokasi.toLowerCase().includes(query)) ||
+                    (hotel.deskripsi && hotel.deskripsi.toLowerCase().includes(query));
+                return matchQuery;
+            });
+
+            searchPage = 0; // reset pagination
+            searchSection.style.display = "block"; 
+            updateSearchResult();
+        }
+
+
+        // function resetFilter() {
+        //     document.getElementById("searchInput").value = "";
+        //     document.getElementById("minPrice").value = "";
+        //     document.getElementById("maxPrice").value = "";
+
+        //     // sembunyikan hasil search, tampilkan rekomendasi default
+        //     searchSection.style.display = "none";
+        //     document.getElementById("recommendPagination").style.display = "flex";
+        //     showRecommendedHotels();
+        // }
+
+        function openFilterPopup() {
+            document.getElementById("filterPopup").style.display = "flex";
+        }
+
+        function closeFilterPopup() {
+            document.getElementById("filterPopup").style.display = "none";
+        }
+
+        function applyFilter() {
+            const priceRange = document.getElementById("priceRange").value;
+            const starFilter = document.getElementById("starFilter").value;
+
+            let min = 0, max = Infinity;
+            if (priceRange === "100-300") { min = 100000; max = 300000; }
+            if (priceRange === "301-700") { min = 301000; max = 700000; }
+            if (priceRange === "700+") { min = 701000; max = Infinity; }
+
+            filteredHotels = allHotels.filter(hotel => {
+                const matchPrice = hotel.hargaPerMalam >= min && hotel.hargaPerMalam <= max;
+                const matchStar = starFilter === "all" ? true : Math.floor(hotel.rating) === parseInt(starFilter);
+                return matchPrice && matchStar;
+            });
+
+            searchPage = 0;
+            searchSection.style.display = "block"; 
+            updateSearchResult();
+            
+            closeFilterPopup(); 
+
+        }
+
+
+
+        function updateSearchResult() {
+            const start = searchPage * perPage;
+            const end = start + perPage;
+            const current = filteredHotels.slice(start, end);
+            renderHotels(current, searchResultList);
+            updatePagination("search");
+        }
+            
+            // See hotel details
+            function seeHotel(id) {
+                if (!requireLogin('melihat detail hotel')) return;
+                
+                // Redirect to detail page
+                window.location.href = `hotel-detail.html?id=${id}`;
+            }
+            
+            // Fungsi untuk booking hotel
+            function bookHotel(id) {
+                if (!requireLogin('melakukan booking')) return;
+                
+                // Logic booking hotel
+                toast(`Membooking hotel ID: ${id}`, 'ok');
+                window.location.href = `booking.html?hotelId=${id}`;
+            }
+            
+            // Fungsi untuk menampilkan profil
+            function showProfile() {
+                // Edit: Selalu arahkan ke regis.html jika belum login
+                if (!token) {
+                    window.location.href = 'regis.html';
+                    return;
+                }
+                
+                window.location.href = 'profile.html';
+            }
+            
+            // Fungsi untuk logout
+            function logout() {
+                if (!token) {
+                    toast('Anda belum login', 'warn');
+                    return;
+                }
+                
+                localStorage.removeItem('token');
+                toast('Logout berhasil', 'ok');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            }
+            
+            // Update UI berdasarkan status login
+            function updateUIBasedOnLogin() {
+                const loginBtn = document.getElementById('loginBtn');
+                const logoutBtn = document.getElementById('logoutBtn');
+                const profileBtn = document.getElementById('profileBtn');
+                const bookingButtons = document.querySelectorAll('.booking-action');
+                
+                if (token) {
+                    // User sudah login
+                    if (loginBtn) loginBtn.style.display = 'none';
+                    if (logoutBtn) logoutBtn.style.display = 'block';
+                    if (profileBtn) {
+                        profileBtn.style.display = 'block';
+                        profileBtn.onclick = function() { window.location.href = 'profile.html'; };
+                    }
+                } else {
+                    // User belum login
+                    if (loginBtn) loginBtn.style.display = 'block';
+                    if (logoutBtn) logoutBtn.style.display = 'none';
+                    if (profileBtn) {
+                        profileBtn.style.display = 'block';
+                        profileBtn.onclick = function() { window.location.href = 'regis.html'; };
+                    }
+                    
+                    // Tambahkan event listener untuk semua button yang memerlukan login
+                    bookingButtons.forEach(button => {
+                        button.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            toast('Silakan login terlebih dahulu untuk melakukan booking', 'warn');
+                        });
+                    });
+                }
+            }
+            
+            // Event listeners
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchHotels();
+                }
+            });
+            
+            // Navigation toggle
+            document.querySelector('.nav-toggle').addEventListener('click', function() {
+                document.querySelector('.main-nav').classList.toggle('active');
+            });
+            
+            // Profile icon click handler - Edit: selalu arahkan ke regis.html jika belum login
+            document.getElementById('profile-icon').addEventListener('click', function() {
+                if (token) {
+                    window.location.href = 'profile.html';
+                } else {
+                    window.location.href = 'regis.html';
+                }
+            });
+            
+            // Initial load
+            document.addEventListener('DOMContentLoaded', function() {
+                loadHotels();
+                updateUIBasedOnLogin();
+                
+                // Tambahkan event listener untuk semua link yang memerlukan login
+                const protectedLinks = document.querySelectorAll('a[data-require-login]');
+                protectedLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        if (!token) {
+                            e.preventDefault();
+                            toast('Silakan login terlebih dahulu untuk mengakses halaman ini', 'warn');
+                        }
+                    });
+                });
+            });
+        </script>
+        </body>
+</html>

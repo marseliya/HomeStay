@@ -1,0 +1,407 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - HomeStay </title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #00a699;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .form-container {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #00a699;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 166, 153, 0.2);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 42px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777;
+            font-size: 16px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #00a699;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #00877f;
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: #4caf50;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .alert-error {
+            background: #ffebee;
+            color: #ff5a5f;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .footer a {
+            color: #00a699;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .token-status {
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .token-valid {
+            background: #e8f5e9;
+            color: #4caf50;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .token-invalid {
+            background: #ffebee;
+            color: #ff5a5f;
+            border: 1px solid #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Reset Password</h1>
+            <p>Masukkan password baru Anda</p>
+        </div>
+        
+        <div id="token-status" class="token-status">
+            <p id="token-message"></p>
+        </div>
+        
+        <div class="form-container">
+            <div id="alert" class="alert"></div>
+            
+            <div id="reset-form">
+                <div class="form-group">
+                    <label for="new-password">Password Baru</label>
+                    <input type="password" id="new-password" placeholder="Masukkan password baru" required>
+                    <button type="button" class="password-toggle" id="toggle-password">👁️</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Konfirmasi Password</label>
+                    <input type="password" id="confirm-password" placeholder="Konfirmasi password baru" required>
+                    <button type="button" class="password-toggle" id="toggle-confirm">👁️</button>
+                </div>
+                
+                <button id="reset-btn" class="btn">Reset Password</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Ingat password? <a href="/src/main/resources/templates/html/regis.html">Login di sini</a></p>
+        </div>
+    </div>
+
+    <script>
+        
+        // Elements
+        const newPasswordInput = document.getElementById('new-password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const resetBtn = document.getElementById('reset-btn');
+        const alertDiv = document.getElementById('alert');
+        const tokenStatusDiv = document.getElementById('token-status');
+        const tokenMessage = document.getElementById('token-message');
+        const togglePasswordBtn = document.getElementById('toggle-password');
+        const toggleConfirmBtn = document.getElementById('toggle-confirm');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email');
+        
+        const token = urlParams.get('token'); 
+        let isTokenValid = false; 
+        
+        async function requestTokenForEmail(email) {
+            const response = await fetch('http://localhost:8080/api/auth/reset-pass/req', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!token) {
+                showTokenStatus('Token tidak ditemukan. Silakan request reset password kembali.', false);
+                disableForm();
+                return;
+            }
+            
+            validateToken(token);
+        });
+
+        function showTokenStatus(message, isValid) {
+            tokenStatusDiv.style.display = 'block';
+            tokenMessage.textContent = message;
+            
+            if (isValid) {
+                tokenStatusDiv.className = 'token-status token-valid';
+                isTokenValid = true;
+            } else {
+                tokenStatusDiv.className = 'token-status token-invalid';
+                disableForm();
+            }
+        }
+
+        function disableForm() {
+            newPasswordInput.disabled = true;
+            confirmPasswordInput.disabled = true;
+            resetBtn.disabled = true;
+        }
+
+        function showAlert(message, type = 'error') {
+            alertDiv.textContent = message;
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.display = 'block';
+        }
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                resetBtn.innerHTML = '<span class="loader"></span> Memproses...';
+                resetBtn.disabled = true;
+            } else {
+                resetBtn.innerHTML = 'Reset Password';
+                resetBtn.disabled = false;
+            }
+        }
+
+        function validatePassword(password) {
+            const regex = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/;
+            return regex.test(password);
+        }
+
+        function togglePasswordVisibility(input, button) {
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+
+        async function validateToken(token) {
+            try {
+                const response = await fetch(`http://localhost:8080/api/auth/reset-pass/validate?token=${token}`);
+                
+                if (!response.ok) {
+                    throw new Error('Token tidak valid');
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.data === true) {
+                    showTokenStatus('Token valid. Silakan buat password baru.', true);
+                } else {
+                    throw new Error(data.message || 'Token tidak valid');
+                }
+            } catch (error) {
+                console.error('Token validation error:', error);
+                showTokenStatus('Token tidak valid atau sudah kadaluarsa. Silakan request reset password kembali.', false);
+            }
+        }
+
+        async function resetPassword() {
+            const newPassword = newPasswordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            if (!newPassword || !confirmPassword) {
+                showAlert('Harap isi semua field');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showAlert('Password tidak sama');
+                return;
+            }
+            
+            if (!validatePassword(newPassword)) {
+                showAlert('Password minimal 6 karakter dan harus mengandung huruf dan angka');
+                return;
+            }
+            
+            if (!isTokenValid) {
+                showAlert('Token tidak valid');
+                return;
+            }
+            
+            setLoadingState(true);
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/reset-pass/confirm', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        token: token,
+                        newPassword: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showAlert('Password berhasil direset! Anda akan diarahkan ke halaman login.', 'success');
+                    
+                    setTimeout(() => {
+                        console.log('Testing redirect...');
+                        window.location.href = '/src/main/resources/templates/html/regis.html';
+                    }, 3000);
+                } else {
+                    throw new Error(data.message || 'Gagal reset password');
+                }
+            } catch (error) {
+                console.error('Reset error:', error);
+                showAlert('Error: ' + error.message);
+            } finally {
+                setLoadingState(false);
+            }
+        }
+        
+        resetBtn.addEventListener('click', resetPassword);
+        
+        newPasswordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                resetPassword();
+            }
+        });
+        
+        confirmPasswordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                resetPassword();
+            }
+        });
+        
+        togglePasswordBtn.addEventListener('click', () => {
+            togglePasswordVisibility(newPasswordInput, togglePasswordBtn);
+        });
+        
+        toggleConfirmBtn.addEventListener('click', () => {
+            togglePasswordVisibility(confirmPasswordInput, toggleConfirmBtn);
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna - Homestay </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/main/resources/templates/css/style.css">
+    <link rel="stylesheet" href="/src/main/resources/templates/css/profile.css">
+    <style>
+        /* Booking Item Styles */
+.booking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: white;
+}
+
+.booking-info {
+    flex: 1;
+}
+
+.booking-info h4 {
+    margin: 5px 0;
+    color: #484848;
+}
+
+.booking-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.booking-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-aktif { background: #d4edda; color: #155724; }
+.status-menunggu { background: #fff3cd; color: #856404; }
+.status-selesai { background: #d1ecf1; color: #0c5460; }
+.status-dibatalkan { background: #f8d7da; color: #721c24; }
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Form Styles */
+.edit-form {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-top: 15px;
+    background: #f9f9f9;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">Home<span>Stay</span></a>
+            
+                <button class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                        
+                <div class="user-menu" id="userMenu">
+                    <i class="fas fa-user-circle" id="profile-icon"></i>
+                </div>
+            </div>
+            <!-- <nav class="main-nav"></nav> -->
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="profile-main">
+        <div class="container">
+            <div id="alert-box"></div>
+            <div id="main-content"></div>
+            <div id="bookings-list"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about">Cara Kerja</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/careers">Karir</a></li>
+                        <li><a href="/media">Pusat Media</a></li>
+                        <li><a href="/investors">Investor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Komunitas</h3>
+                    <ul class="footer-links">
+                        <li><a href="/diversity">Keberagaman & Kepemilikan</a></li>
+                        <li><a href="/accessibility">Aksesibilitas</a></li>
+                        <li><a href="/referrals">Referensi</a></li>
+                        <li><a href="/affiliate">Program Afiliasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Jadi Host</h3>
+                    <ul class="footer-links">
+                        <li><a href="/hosting">Host Homestay</a></li>
+                        <li><a href="/experience-hosting">Host Pengalaman</a></li>
+                        <li><a href="/online-hosting">Host Online</a></li>
+                        <li><a href="/host-resources">Sumber Daya Host</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dukungan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Informasi demo</a></li>
+                        <li><a href="#">Opsi Pembatalan</a></li>
+                        <li><a href="#">Dukungan Keluarga</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 Homestay. All rights reserved.</p>
+                </div>
+                
+                <div class="footer-bottom-links">
+                    <a href="/privacy">Privasi</a>
+                    <a href="/terms">Syarat & Ketentuan</a>
+                    <a href="/sitemap">Peta Situs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<div id="booking-detail-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('booking-detail-modal')">&times;</span>
+      <h2>Detail Pemesanan</h2>
+      <div id="booking-detail-body"></div>
+      <div id="booking-detail-actions" style="margin-top:16px; display:flex; gap:8px;"></div>
+    </div>
+  </div>
+  
+  <div id="pay-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('pay-modal')">&times;</span>
+      <h2>Pembayaran</h2>
+      <div id="pay-info" style="margin-bottom:12px;"></div>
+      <div class="form-group">
+        <label>Jumlah Pembayaran</label>
+        <input type="number" id="pay-amount" min="0" step="1000" class="form-control" placeholder="Masukkan nominal">
+        <small id="pay-help" class="form-text text-muted"></small>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('pay-modal')">Batal</button>
+        <button id="pay-confirm-btn" class="btn btn-primary" disabled>Bayar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    document.addEventListener("click", function(e) {
+    if (e.target.closest("#logOutBtn")) {
+        e.preventDefault();
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("userId");
+        window.location.href = "/src/main/resources/templates/html/regis.html";
+    }
+    });
+
+
+
+    console.log('🔍 Profile page loaded');
+    console.log('🔍 Token:', localStorage.getItem('token'));
+    
+    // ===== Helpers & State =====
+    const rupiah = (n) => 'Rp ' + (n ?? 0).toLocaleString('id-ID');
+    let currentBookingDetail = null; // di-set saat buka detail
+    
+    // --- Helper alert ---
+    function showAlert(msg, type = 'success') {
+        const box = document.getElementById('alert-box');
+        box.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+        setTimeout(() => box.innerHTML = '', 5000);
+    }
+    
+    // --- Cek login dan render konten ---
+    async function loadPage() {
+        const main = document.getElementById('main-content');
+        const token = localStorage.getItem('token');
+    
+        if (!token) {
+            // --- Render jika belum login ---
+            alert("Anda harus login terlebih dahulu");
+            window.location.href = '/src/main/resources/templates/html/regis.html';
+            return;
+        }
+    
+        // --- Jika sudah login, ambil data profil dari API ---
+        try {
+            const res = await fetch('http://localhost:8080/api/user/me', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+    
+            if (!res.ok) {
+                throw new Error('Gagal mengambil data user');
+            }
+    
+            const data = await res.json();
+    
+            if (!data.success) {
+                localStorage.removeItem('token');
+                showAlert('Sesi berakhir, silakan login lagi', 'error');
+                loadPage();
+                return;
+            }
+    
+            const user = data.data;
+            let contentHTML = '';
+    
+            if (user.role === "ADMIN") {
+                contentHTML = `
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="/src/main/resources/templates/html/hotel-manage.html">Kelola Hotel</a></li>
+                        <li><a href="/src/main/resources/templates/html/user-manage.html">Kelola User</a></li>
+                        <li><a href="/src/main/resources/templates/html/booking-manage.html">Kelola Booking</a></li>
+                        <li><a href="/src/main/resources/templates/html/reports.html">Laporan</a></li>
+                        <li><a href="/src/main/resources/templates/html/home-admin.html">Home</a></li>
+                        <li id="logOutBtn">
+                        <a href="#">Log Out</a>
+                        </li>                    
+                    </ul>
+                </nav>
+                <h1 style="margin-bottom:30px;color:#484848;">Profil Admin</h1>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">${user.name[0].toUpperCase()}</div>
+                        <div>
+                            <h2>${user.name}</h2>
+                            <p style="color:#00a699;font-weight:500;">${user.role}</p>
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Role:</strong> ${user.role}</p>
+                    </div>
+                    <div class="admin-note">
+                        <p>Profil admin hanya dapat diubah melalui sistem administrasi.</p>
+                    </div>
+                </div>`;
+                main.innerHTML = contentHTML;
+                return;
+            }
+    
+            contentHTML = `
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/src/main/resources/templates/html/home.html">Home</a></li>
+                    <li id="logOutBtn">
+                    <a href="#">Log Out</a>
+                    </li>                
+                </ul>
+            </nav>
+            <h1 style="margin-bottom:30px;color:#484848;">Profil Pengguna</h1>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="avatar-letter">${user.name[0].toUpperCase()}</div>
+                        <div>
+                            <h2 id="profile-name">${user.name}</h2>
+                            <p style="color:#767676;" id="profile-role">${user.role}</p>
+                        </div>
+                    </div>
+                    <div class="profile-info" id="profile-info">
+                        <p><strong>Name:</strong> <span id="display-name">${user.name}</span></p>
+                        <p><strong>Email:</strong> <span id="display-email">${user.email}</span></p>
+                        <p><strong>Role:</strong> ${user.role}</p>
+                        <button id="edit-profile-btn" class="btn btn-primary">Edit Profil</button>
+                    </div>
+    
+                    <!-- Form edit hidden -->
+                    <div id="edit-form" class="hidden edit-form">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="input-name" value="${user.name}">
+                        </div>
+                        <button id="save-profile-btn" class="btn btn-primary">Simpan</button>
+                        <button id="cancel-edit-btn" class="btn">Batal</button>
+                    </div>
+    
+                    <button id="delete-account-btn" class="btn btn-danger">Hapus Akun</button>
+                    <button id="reset-password-btn" class="btn btn-warning">Reset Password</button>
+                </div>
+    
+                <!-- Riwayat Booking -->
+                <div class="bookings-card">
+                    <h3 style="margin-bottom:20px;color:#484848;">Riwayat Booking</h3>
+                    <div id="bookings-list">Memuat...</div>
+                </div>
+            </div>`;
+    
+            // Render ke DOM sekali
+            main.innerHTML = contentHTML;
+    
+            // --- Setup Event Listeners (setelah elemen ada) ---
+            const editBtn = document.getElementById('edit-profile-btn');
+            const editForm = document.getElementById('edit-form');
+            const profileInfo = document.getElementById('profile-info');
+    
+            editBtn.addEventListener('click', () => {
+                profileInfo.classList.add('hidden');
+                editForm.classList.remove('hidden');
+            });
+    
+            document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+                editForm.classList.add('hidden');
+                profileInfo.classList.remove('hidden');
+            });
+    
+            // Simpan perubahan profil
+            document.getElementById('save-profile-btn').addEventListener('click', async () => {
+                const newName = document.getElementById('input-name').value.trim();
+                // const newEmail = document.getElementById('input-email').value.trim();
+    
+                try {
+                    const res = await fetch('http://localhost:8080/api/user/me', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + token
+                        },
+                        body: JSON.stringify({ name: newName})
+                    });
+    
+                    if (!res.ok) {
+                        const errorData = await res.json().catch(()=>({message:'Gagal update profil'}));
+                        throw new Error(errorData.message || 'Gagal update profil');
+                    }
+    
+                    const resp = await res.json();
+                    if (!resp.success) throw new Error(resp.message || 'Update gagal');
+    
+                    // Update tampilan profil
+                    document.getElementById('display-name').textContent = resp.data.name;
+                    document.getElementById('display-email').textContent = resp.data.email;
+                    document.getElementById('profile-name').textContent = resp.data.name;
+                    document.getElementById('avatar-letter').textContent = resp.data.name[0].toUpperCase();
+    
+                    showAlert('Profil berhasil diperbarui', 'success');
+                    editForm.classList.add('hidden');
+                    profileInfo.classList.remove('hidden');
+    
+                } catch (e) {
+                    console.error('Update error:', e);
+                    showAlert('Error: ' + e.message, 'error');
+                }
+            });
+    
+            // Hapus Akun
+            document.getElementById('delete-account-btn').addEventListener('click', async () => {
+                if (!confirm('Yakin ingin menghapus akun? Tindakan ini tidak dapat dibatalkan.')) return;
+    
+                try {
+                    const res = await fetch('http://localhost:8080/api/user/me', {
+                        method: 'DELETE',
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+    
+                    if (!res.ok) throw new Error('Gagal hapus akun');
+                    const resp = await res.json();
+                    if (!resp.success) throw new Error(resp.message || 'Hapus akun gagal');
+    
+                    localStorage.removeItem('token');
+                    showAlert('Akun berhasil dihapus', 'success');
+                    loadPage();
+    
+                } catch (e) {
+                    showAlert('Error: ' + e.message, 'error');
+                }
+            });
+    
+            // Reset Password
+            document.getElementById('reset-password-btn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('http://localhost:8080/api/auth/reset-pass/req', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: user.email })
+                    });
+    
+                    if (response.ok) {
+                        showAlert('Link reset telah dikirim ke email Anda', 'success');
+                    } else {
+                        showAlert('Gagal mengirim link reset', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert('Terjadi kesalahan', 'error');
+                }
+            });
+    
+            // setelah semua siap, load bookings dengan token
+            await loadBookings(token);
+    
+        } catch (e) {
+            console.error('Error:', e);
+            showAlert('Terjadi kesalahan: ' + e.message, 'error');
+            localStorage.removeItem('token');
+            loadPage();
+        }
+    }
+    
+    // Navigation toggle
+    document.querySelector('.nav-toggle').addEventListener('click', function() {
+        const nav = document.querySelector('.main-nav');
+        if (nav) nav.classList.toggle('active');
+    });
+    
+    // Profile icon click handler
+    const profileIcon = document.getElementById('profile-icon');
+    if (profileIcon) {
+        profileIcon.addEventListener('click', function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = '/src/main/resources/templates/html/profile.html';
+            } else {
+                window.location.href = '/src/main/resources/templates/html/regis.html';
+            }
+        });
+    }
+    
+    // --- Ambil daftar booking ---
+    async function loadBookings(token) {
+        try {
+            console.log('🔍 Loading bookings...');
+            if (!token) { showAlert('Token tidak tersedia', 'error'); return; }
+    
+            const res = await fetch('http://localhost:8080/api/pemesanan/admin/findAll', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+    
+            console.log('🔍 Bookings response status:', res.status);
+    
+            if (!res.ok) {
+                const errorText = await res.text();
+                console.error('❌ Bookings error:', errorText);
+                throw new Error('Gagal ambil booking: ' + res.status);
+            }
+    
+            const resp = await res.json();
+            console.log('🔍 Bookings data:', resp);
+    
+            if (!resp.success) {
+                throw new Error(resp.message || 'Error mengambil booking');
+            }
+    
+            const bookings = resp.data || [];
+            const list = document.getElementById('bookings-list');
+    
+            if (!list) return;
+            if (bookings.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#767676;padding:20px;">Belum ada riwayat booking</p>';
+                return;
+            }
+    
+            list.innerHTML = '';
+    
+            // buat item secara DOM + pasang event listener (hindari inline onclick dengan JSON)
+            bookings.forEach(b => {
+                const item = document.createElement('div');
+                const hotelName = b.hotel ?
+                    (b.hotel.namaHotel || b.hotel.nama || `Hotel ID: ${b.hotel.id}`) :
+                    (b.hotelId ? `Hotel ID: ${b.hotelId}` : 'Hotel Tidak Diketahui');
+    
+                item.className = 'booking-item';
+                item.innerHTML = `
+                    <div class="booking-info">
+                        <span class="booking-id">#${b.id}</span>
+                        <h4>${hotelName}</h4>
+                        <p><small>${b.tanggalMulai} s/d ${b.tanggalSelesai}</small></p>
+                        <p><small>${b.jumlahTamu || 1} kamar • ${rupiah(b.totalHarga)}</small></p>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-${(b.status || '').toLowerCase()}">${b.status}</span>
+                    </div>
+                `;
+    
+                // tombol detail
+                const actions = item.querySelector('.booking-actions');
+                const detailBtn = document.createElement('button');
+                detailBtn.className = 'btn btn-info';
+                detailBtn.textContent = 'Detail';
+                detailBtn.addEventListener('click', () => showBookingDetail(b));
+                actions.appendChild(detailBtn);
+    
+                if (b.status === 'AKTIF') {
+                    const cancelBtn = document.createElement('button');
+                    cancelBtn.className = 'btn btn-danger';
+                    cancelBtn.textContent = 'Batal';
+                    cancelBtn.addEventListener('click', () => cancelBooking(b.id, token));
+                    actions.appendChild(cancelBtn);
+                }
+    
+                list.appendChild(item);
+            });
+        } catch (e) {
+            console.error('❌ Load bookings error:', e);
+            showAlert('Error load bookings: ' + e.message, 'error');
+            const list = document.getElementById('bookings-list');
+            if (list) list.innerHTML = '<p style="color:#c00;padding:12px;">Gagal memuat riwayat booking</p>';
+        }
+    }
+    
+    function showBookingDetail(booking) {
+        console.log('🔍 Showing booking detail:', booking);
+        if (!booking) {
+            showAlert('Booking tidak tersedia', 'error');
+            return;
+        }
+        currentBookingDetail = booking;
+    
+        const hotelName = booking.hotel ?
+            (booking.hotel.namaHotel || booking.hotel.nama || `Hotel ID: ${booking.hotel.id}`) :
+            (booking.hotelId ? `Hotel ID: ${booking.hotelId}` : 'Nama Hotel Tidak Tersedia');
+    
+        const sisa = Math.max(0, (booking.totalHarga ?? 0) - (booking.jumlahDibayar ?? 0));
+    
+        document.getElementById("booking-detail-body").innerHTML = `
+            <div style="line-height: 1.6;">
+                <p><strong>ID Pemesanan:</strong> #${booking.id}</p>
+                <p><strong>Hotel:</strong> ${hotelName}</p>
+                <p><strong>Tanggal:</strong> ${booking.tanggalMulai} s/d ${booking.tanggalSelesai}</p>
+                <p><strong>Status:</strong> <span class="status-${(booking.status || '').toLowerCase()}">${booking.status}</span></p>
+                <p><strong>Total Harga:</strong> ${rupiah(booking.totalHarga)}</p>
+                <p><strong>Jumlah Dibayar:</strong> ${rupiah(booking.jumlahDibayar)}</p>
+                <p><strong>Sisa Pembayaran:</strong> ${rupiah(sisa)}</p>
+                <p><strong>Jumlah Kamar:</strong> ${booking.jumlahTamu || 1} kamar</p>
+            </div>
+        `;
+    
+        const actions = document.getElementById("booking-detail-actions");
+        actions.innerHTML = '';
+    
+        if (sisa > 0) {
+            const payBtn = document.createElement('button');
+            payBtn.className = 'btn btn-primary';
+            payBtn.textContent = 'Bayar Sisa';
+            payBtn.onclick = openPayModal;
+            actions.appendChild(payBtn);
+        }
+    
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'btn';
+        closeBtn.textContent = 'Tutup';
+        closeBtn.onclick = () => closeModal('booking-detail-modal');
+        actions.appendChild(closeBtn);
+    
+        const modal = document.getElementById("booking-detail-modal");
+        modal.style.display = "block";
+        modal.classList.remove("hidden");
+    }
+    
+    function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.style.display = "none";
+        modal.classList.add("hidden");
+    }
+    
+    // Tutup modal saat klik backdrop
+    window.addEventListener('click', (e) => {
+        ['booking-detail-modal','pay-modal'].forEach(id => {
+            const modal = document.getElementById(id);
+            if (modal && e.target === modal) closeModal(id);
+        });
+    });
+    
+    function openPayModal() {
+        if (!currentBookingDetail) return;
+    
+        const total = currentBookingDetail.totalHarga ?? 0;
+        const dibayar = currentBookingDetail.jumlahDibayar ?? 0;
+        const sisa = Math.max(0, total - dibayar);
+        const min20 = total * 0.2;
+        const masihMenunggu = (currentBookingDetail.status === 'MENUNGGU');
+        const minTopup = Math.max(0, Math.ceil(min20 - dibayar));
+    
+        document.getElementById('pay-info').innerHTML = `
+            <p><strong>Total:</strong> ${rupiah(total)}</p>
+            <p><strong>Sudah Dibayar:</strong> ${rupiah(dibayar)}</p>
+            <p><strong>Sisa:</strong> ${rupiah(sisa)}</p>
+        `;
+    
+        const help = document.getElementById('pay-help');
+        help.textContent = masihMenunggu && minTopup > 0
+            ? `Minimal pembayaran agar aktif: ${rupiah(minTopup)}`
+            : `Maksimal: ${rupiah(sisa)}`;
+    
+        const input = document.getElementById('pay-amount');
+        input.value = (masihMenunggu && minTopup > 0) ? minTopup : sisa;
+    
+        const confirmBtn = document.getElementById('pay-confirm-btn');
+        confirmBtn.disabled = true;
+        confirmBtn.onclick = confirmPay;
+    
+        // Validation on input
+        input.oninput = () => {
+            const val = Number(input.value || 0);
+            const validMin = (masihMenunggu && minTopup > 0) ? val >= minTopup : val > 0;
+            const validMax = val <= sisa;
+            confirmBtn.disabled = !(validMin && validMax);
+        };
+        input.oninput();
+    
+        const modal = document.getElementById('pay-modal');
+        modal.style.display = 'block';
+        modal.classList.remove('hidden');
+    }
+    
+    async function confirmPay() {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert("Harus login sebagai admin!");
+            window.location.href = '/src/main/resources/templates/html/regis.html';
+            return;
+        }
+        if (!currentBookingDetail) return;
+    
+        const val = Number(document.getElementById('pay-amount').value || 0);
+        if (val <= 0) {
+            showAlert('Nominal pembayaran tidak valid', 'error');
+            return;
+        }
+    
+        try {
+            const res = await fetch(`http://localhost:8080/api/pemesanan/${currentBookingDetail.id}/pay`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ jumlahBayar: val })
+            });
+    
+            const resp = await res.json().catch(()=>({success:false,message:'Invalid response'}));
+            if (!res.ok || !resp.success) {
+                throw new Error(resp.message || 'Pembayaran gagal');
+            }
+    
+            showAlert('Pembayaran berhasil', 'success');
+            closeModal('pay-modal');
+            closeModal('booking-detail-modal');
+    
+            // Refresh list
+            await loadBookings(token);
+    
+        } catch (e) {
+            console.error(e);
+            showAlert('Error: ' + e.message, 'error');
+        }
+    }
+    
+    // --- Cancel Booking ---
+    async function cancelBooking(id, token) {
+        if (!confirm('Yakin ingin membatalkan booking ini?')) return;
+        try {
+            const res = await fetch(`http://localhost:8080/api/pemesanan/cancel/${id}`, {
+                method: 'PUT',
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const resp = await res.json();
+            if (!resp.success) throw new Error(resp.message || 'Cancel gagal');
+            showAlert('Booking berhasil dibatalkan', 'success');
+            await loadBookings(token);
+        } catch (e) {
+            showAlert('Error: ' + e.message, 'error');
+        }
+    }
+    
+    // Initial load with error handling
+    document.addEventListener('DOMContentLoaded', function() {
+        try {
+            loadPage();
+        } catch (error) {
+            console.error('❌ Initial load error:', error);
+            showAlert('Terjadi kesalahan saat memuat halaman', 'error');
+        }
+    });
+    </script>
+    
+</body>
+</html>
+
